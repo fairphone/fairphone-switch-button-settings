@@ -13,6 +13,8 @@
 /captures
 .externalNativeBuild
 /config/signing/
+/keystore/
+/libs/
 
 # Kotlin 2.0
 .kotlin/

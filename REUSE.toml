@@ -11,6 +11,30 @@ SPDX-License-Identifier = "EUPL-1.2"
 
 [[annotations]]
 path = [
+    "build.gradle.kts",
+    "settings.gradle.kts",
+    "gradle.properties",
+    "gradle/libs.versions.toml",
+    "gradle/wrapper/gradle-wrapper.properties",
+    "docs/**",
+    "tools/gradle/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026. FairPhone B.V."
+SPDX-License-Identifier = "EUPL-1.2"
+
+[[annotations]]
+path = [
+    "gradlew",
+    "gradlew.bat",
+    "gradle/wrapper/gradle-wrapper.jar",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Gradle, Inc."
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
     "CleanSpec.mk",
 ]
 precedence = "override"

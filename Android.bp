@@ -48,7 +48,7 @@ android_app {
     certificate: "platform",
     target_sdk_version: "current",
     min_sdk_version: "current",
-    java_version: "17",
+    java_version: "21",
     srcs: [
         "src/**/*.kt",
         "src/**/*.java",
@@ -68,5 +68,9 @@ android_app {
         "androidx.compose.ui_ui-graphics",
         "androidx.datastore_datastore-preferences",
         "androidx.lifecycle_lifecycle-viewmodel-compose",
+    ],
+    required : [
+        "privapp_permissions_SwitchButtonSettings",
+        "default_permissions_SwitchButtonSettings",
     ],
 }
