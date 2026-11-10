@@ -42,4 +42,12 @@
     <string name="launch_app_mode_every_movement">A cada movimento</string>
     <string name="launch_app_mode_on_only">Apenas ao ativar</string>
     <string name="launch_app_mode_kiosk">Modo quiosque</string>
+
+    <string name="app_selector_title">Escolher aplicativo</string>
+    <string name="app_selector_search_placeholder">Pesquisar aplicativos</string>
+    <string name="app_selector_confirm">Confirmar</string>
+    <string name="app_selector_error_empty">Escolha um aplicativo</string>
+    <string name="pref_launch_app_setting_title">Aplicativo</string>
+    <string name="pref_launch_app_none_selected">Nenhum aplicativo selecionado</string>
+    <string name="pref_launch_app_mode_title">Modo</string>
 </resources>

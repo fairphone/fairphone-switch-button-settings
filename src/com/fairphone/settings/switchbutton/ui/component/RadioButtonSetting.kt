@@ -47,6 +47,7 @@ fun RadioButtonSetting(
     switchDownSelectedOption: Int? = null,
     onSwitchUpOptionSelected: ((Int) -> Unit)? = null,
     onSwitchDownOptionSelected: ((Int) -> Unit)? = null,
+    selectedContent: (@Composable () -> Unit)? = null,
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -102,6 +103,10 @@ fun RadioButtonSetting(
                     modifier = Modifier.padding(top = 8.dp),
                     onOptionSelected = { onSwitchDownOptionSelected?.invoke(it) },
                 )
+            }
+
+            if (selected && selectedContent != null) {
+                selectedContent()
             }
         }
 

@@ -39,13 +39,14 @@ fun DropdownSetting(
     options: List<String>,
     selectedOption: Int?,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     onOptionSelected: (Int) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
 
     ExposedDropdownMenuBox(
-        expanded = expanded,
-        onExpandedChange = { isExpanded -> expanded = isExpanded },
+        expanded = expanded && enabled,
+        onExpandedChange = { isExpanded -> expanded = isExpanded && enabled },
         modifier = modifier.fillMaxWidth().border(
             width = 1.dp,
             color = MaterialTheme.colorScheme.outline,
@@ -56,7 +57,7 @@ fun DropdownSetting(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier
-                .menuAnchor(type = MenuAnchorType.PrimaryNotEditable, enabled = true)
+                .menuAnchor(type = MenuAnchorType.PrimaryNotEditable, enabled = enabled)
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp, vertical = 16.dp),
         ) {
@@ -78,12 +79,12 @@ fun DropdownSetting(
                 }
             }
             ExposedDropdownMenuDefaults.TrailingIcon(
-                expanded = expanded
+                expanded = expanded && enabled
             )
         }
 
         ExposedDropdownMenu(
-            expanded = expanded,
+            expanded = expanded && enabled,
             onDismissRequest = { expanded = false }
         ) {
             options.forEachIndexed { index, option ->

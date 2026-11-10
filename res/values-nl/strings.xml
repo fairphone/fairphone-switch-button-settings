@@ -42,4 +42,12 @@
     <string name="launch_app_mode_every_movement">Bij elke beweging</string>
     <string name="launch_app_mode_on_only">Alleen bij aanzetten</string>
     <string name="launch_app_mode_kiosk">Kioskmodus</string>
+
+    <string name="app_selector_title">Kies app</string>
+    <string name="app_selector_search_placeholder">Zoek in je apps</string>
+    <string name="app_selector_confirm">Bevestigen</string>
+    <string name="app_selector_error_empty">Kies een app</string>
+    <string name="pref_launch_app_setting_title">App</string>
+    <string name="pref_launch_app_none_selected">Geen app gekozen</string>
+    <string name="pref_launch_app_mode_title">Modus</string>
 </resources>

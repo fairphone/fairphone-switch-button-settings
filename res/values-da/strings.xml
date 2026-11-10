@@ -42,4 +42,12 @@
     <string name="launch_app_mode_every_movement">Ved hver bevægelse</string>
     <string name="launch_app_mode_on_only">Kun ved tænding</string>
     <string name="launch_app_mode_kiosk">Kioskmodus</string>
+
+    <string name="app_selector_title">Vælg app</string>
+    <string name="app_selector_search_placeholder">Søg i apps</string>
+    <string name="app_selector_confirm">Bekræfte</string>
+    <string name="app_selector_error_empty">Vælg en app</string>
+    <string name="pref_launch_app_setting_title">App</string>
+    <string name="pref_launch_app_none_selected">Ingen app valgt</string>
+    <string name="pref_launch_app_mode_title">Tilstand</string>
 </resources>

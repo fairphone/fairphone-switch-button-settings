@@ -42,4 +42,12 @@
     <string name="launch_app_mode_every_movement">Vid varje rörelse</string>
     <string name="launch_app_mode_on_only">Endast vid påslagning</string>
     <string name="launch_app_mode_kiosk">Kioskläge</string>
+
+    <string name="app_selector_title">Välj app</string>
+    <string name="app_selector_search_placeholder">Sök appar</string>
+    <string name="app_selector_confirm">Bekräfta</string>
+    <string name="app_selector_error_empty">Välj en app</string>
+    <string name="pref_launch_app_setting_title">App</string>
+    <string name="pref_launch_app_none_selected">Ingen app vald</string>
+    <string name="pref_launch_app_mode_title">Läge</string>
 </resources>

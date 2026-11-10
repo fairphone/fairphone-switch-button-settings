@@ -39,9 +39,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.fairphone.settings.switchbutton.R
+import com.fairphone.settings.switchbutton.data.model.LaunchAppMode
+import com.fairphone.settings.switchbutton.data.model.LaunchAppModes
 import com.fairphone.settings.switchbutton.data.model.SoundProfile
 import com.fairphone.settings.switchbutton.data.model.SwitchButtonAction
 import com.fairphone.settings.switchbutton.data.model.SwitchState
+import com.fairphone.settings.switchbutton.ui.component.AppSetting
+import com.fairphone.settings.switchbutton.ui.component.DropdownSetting
 import com.fairphone.settings.switchbutton.ui.component.RadioButtonSetting
 import com.fairphone.settings.switchbutton.ui.theme.SwitchButtonSettingsTheme
 import com.fairphone.settings.switchbutton.ui.theme.prefScreenHeaderTextStyle
@@ -50,7 +54,17 @@ import com.fairphone.settings.switchbutton.util.SwitchButtonSettingsUtils
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SwitchButtonSettings(onNavigateBack: () -> Unit) {
+fun SwitchButtonSettings(
+    onNavigateBack: () -> Unit,
+    viewModel: SwitchButtonSettingsViewModel = viewModel(factory = SwitchButtonSettingsViewModel.Factory),
+) {
+    val appSelectorState by viewModel.appSelectorState.collectAsStateWithLifecycle()
+
+    appSelectorState?.let { state ->
+        AppSelectorScreen(state = state, onUiEvent = viewModel::onUiEvent)
+        return
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -69,15 +83,13 @@ fun SwitchButtonSettings(onNavigateBack: () -> Unit) {
         modifier = Modifier.fillMaxSize()
     ) { innerPadding ->
         Box(modifier = Modifier.padding(innerPadding)) {
-            SwitchButtonSettingsScreen()
+            SwitchButtonSettingsScreen(viewModel)
         }
     }
 }
 
 @Composable
-fun SwitchButtonSettingsScreen(viewModel: SwitchButtonSettingsViewModel = viewModel(factory = SwitchButtonSettingsViewModel.Factory)) {
-    val context = LocalContext.current.applicationContext
-
+fun SwitchButtonSettingsScreen(viewModel: SwitchButtonSettingsViewModel) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     SwitchButtonSettingsScreen(
@@ -93,7 +105,15 @@ fun SwitchButtonSettingsScreen(viewModel: SwitchButtonSettingsViewModel = viewMo
         },
         onSoundDownSelected = {
             viewModel.onUiEvent(UiEvent.SoundProfileDownSelected(it))
-        }
+        },
+        launchAppName = uiState.launchAppName,
+        onLaunchAppClick = {
+            viewModel.onUiEvent(UiEvent.AppSelectorOpened)
+        },
+        launchAppMode = uiState.launchAppMode,
+        onLaunchAppModeSelected = {
+            viewModel.onUiEvent(UiEvent.LaunchAppModeSelected(it))
+        },
     )
 }
 
@@ -106,6 +126,10 @@ fun SwitchButtonSettingsScreen(
     soundProfileOptions: Pair<SoundProfile, SoundProfile>? = null,
     onSoundUpSelected: (SoundProfile) -> Unit,
     onSoundDownSelected: (SoundProfile) -> Unit,
+    launchAppName: String? = null,
+    onLaunchAppClick: () -> Unit = {},
+    launchAppMode: LaunchAppMode? = null,
+    onLaunchAppModeSelected: (LaunchAppMode) -> Unit = {},
 ) {
     val scrollState = rememberScrollState()
 
@@ -164,6 +188,35 @@ fun SwitchButtonSettingsScreen(
                         switchDownSelectedOption = soundProfileOptions?.second?.ordinal,
                         onSwitchUpOptionSelected = { onSoundUpSelected(soundProfiles[it]) },
                         onSwitchDownOptionSelected = { onSoundDownSelected(soundProfiles[it]) },
+                    )
+                } else if (action.key == SwitchButtonAction.LaunchApp.key) {
+                    RadioButtonSetting(
+                        title = stringResource(action.titleResId),
+                        summary = stringResource(action.summaryResId),
+                        selected = selectedSetting == action.key,
+                        enabled = enabled,
+                        onRadioButtonClicked = { onSettingSelected(action) },
+                        selectedContent = {
+                            AppSetting(
+                                title = stringResource(R.string.pref_launch_app_setting_title),
+                                summary = launchAppName
+                                    ?: stringResource(R.string.pref_launch_app_none_selected),
+                                enabled = enabled,
+                                onClick = onLaunchAppClick,
+                                modifier = Modifier.padding(top = 8.dp),
+                            )
+                            if (LaunchAppModes.size > 1) {
+                                DropdownSetting(
+                                    title = stringResource(R.string.pref_launch_app_mode_title),
+                                    options = LaunchAppModes.map { stringResource(it.titleResId) },
+                                    selectedOption = LaunchAppModes.indexOf(launchAppMode)
+                                        .takeIf { it >= 0 },
+                                    modifier = Modifier.padding(top = 8.dp),
+                                    enabled = enabled,
+                                    onOptionSelected = { onLaunchAppModeSelected(LaunchAppModes[it]) },
+                                )
+                            }
+                        },
                     )
                 } else {
                     RadioButtonSetting(

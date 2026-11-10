@@ -18,14 +18,21 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.drawable.Drawable
 import android.hardware.camera2.CameraManager
 import android.media.AudioManager
 import android.net.ConnectivityManager
 import android.os.PowerManager
+import android.os.Process
 import android.os.UserHandle
 import android.os.UserManager
 import android.provider.Settings
 import android.util.Log
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import com.fairphone.settings.switchbutton.data.model.AppInfo
 
 fun Context.cameraManager() = getSystemService(Context.CAMERA_SERVICE) as CameraManager
 
@@ -83,4 +90,39 @@ fun Context.isUserSetupComplete(): Boolean {
         contentResolver,
         Settings.Secure.USER_SETUP_COMPLETE, 0, UserHandle.USER_CURRENT
     ) != 0
+}
+
+/** Blocking: call from a background thread. */
+fun Context.getLaunchableApps(): List<AppInfo> {
+    val density = resources.displayMetrics.densityDpi
+    return launcherApps().getActivityList(null, Process.myUserHandle())
+        .sortedBy { it.label.toString().lowercase() }
+        .map { activityInfo ->
+            AppInfo(
+                name = activityInfo.label.toString(),
+                componentName = activityInfo.componentName,
+                icon = activityInfo.getIcon(density).toImageBitmap(),
+            )
+        }
+}
+
+fun Context.getAppName(component: String): String? {
+    val componentName = ComponentName.unflattenFromString(component) ?: return null
+    return try {
+        packageManager.getActivityInfo(componentName, 0).loadLabel(packageManager).toString()
+    } catch (e: PackageManager.NameNotFoundException) {
+        null
+    }
+}
+
+private fun Drawable.toImageBitmap(): ImageBitmap {
+    val bitmap = Bitmap.createBitmap(
+        intrinsicWidth.coerceAtLeast(1),
+        intrinsicHeight.coerceAtLeast(1),
+        Bitmap.Config.ARGB_8888,
+    )
+    val canvas = Canvas(bitmap)
+    setBounds(0, 0, canvas.width, canvas.height)
+    draw(canvas)
+    return bitmap.asImageBitmap()
 }
