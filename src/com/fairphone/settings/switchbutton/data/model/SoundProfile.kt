@@ -8,10 +8,12 @@
 
 package com.fairphone.settings.switchbutton.data.model
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import com.fairphone.settings.switchbutton.R
 
-enum class SoundProfile(val titleResId: Int) {
-    SILENT(R.string.sound_profile_silent),
-    VIBRATE(R.string.sound_profile_vibrate),
-    RING_AND_VIBRATE(R.string.sound_profile_loud),
+enum class SoundProfile(@StringRes val titleResId: Int, @DrawableRes val iconResId: Int) {
+    SILENT(R.string.sound_profile_silent, R.drawable.ic_notifications_off),
+    VIBRATE(R.string.sound_profile_vibrate, R.drawable.ic_vibration),
+    RING_AND_VIBRATE(R.string.sound_profile_loud, R.drawable.ic_ring_volume),
 }

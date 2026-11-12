@@ -8,7 +8,8 @@
 
 package com.fairphone.settings.switchbutton.data.model
 
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import com.fairphone.settings.switchbutton.R
 import com.fairphone.settings.switchbutton.action.BlueLightFilterSwitchActionHandler
 import com.fairphone.settings.switchbutton.action.DarkModeModeSwitchActionHandler
@@ -41,9 +42,10 @@ const val KEY_SWITCH_SETTING_VPN = "setting_switch_vpn"
 
 enum class SwitchButtonAction(
     val key: String,
-    val titleResId: Int,
-    val summaryResId: Int,
-    val icon: ImageVector? = null,
+    @StringRes val titleResId: Int,
+    @StringRes val summaryResId: Int,
+    @DrawableRes val iconResId: Int?,
+    val category: SwitchActionCategory,
     val settingValue: Int,
     val actionHandler: SwitchActionHandler,
 ) {
@@ -51,8 +53,8 @@ enum class SwitchButtonAction(
         key = KEY_SWITCH_SETTING_FAIRPHONE_MOMENTS,
         titleResId = R.string.pref_title_digital_detox,
         summaryResId = R.string.pref_summary_digital_detox,
-        // TODO: Hide gear icon for now. See https://gitlab.fairphone.com/mobile-applications/fp6-apps/fp6-digital-detox/-/issues/126
-        // icon = Icons.Default.Settings,
+        iconResId = null,
+        category = SwitchActionCategory.Fairphone,
         settingValue = 1,
         actionHandler = FairphoneMomentsSwitchActionHandler,
     ),
@@ -61,6 +63,8 @@ enum class SwitchButtonAction(
         key = KEY_SWITCH_SETTING_DO_NOT_DISTURB,
         titleResId = R.string.pref_title_do_not_disturb,
         summaryResId = R.string.pref_summary_do_not_disturb,
+        iconResId = R.drawable.ic_do_not_disturb_on,
+        category = SwitchActionCategory.Quiet,
         settingValue = 2,
         actionHandler = DoNotDisturbSwitchActionHandler,
     ),
@@ -69,6 +73,8 @@ enum class SwitchButtonAction(
         key = KEY_SWITCH_SETTING_FLIGHT_MODE,
         titleResId = R.string.pref_title_flight_mode,
         summaryResId = R.string.pref_summary_flight_mode,
+        iconResId = R.drawable.ic_airplanemode_active,
+        category = SwitchActionCategory.Quiet,
         settingValue = 3,
         actionHandler = FlightModeSwitchActionHandler,
     ),
@@ -77,6 +83,8 @@ enum class SwitchButtonAction(
         key = KEY_SWITCH_SETTING_TORCH_LIGHT,
         titleResId = R.string.pref_title_torch_light,
         summaryResId = R.string.pref_summary_torch_light,
+        iconResId = R.drawable.ic_flashlight_on,
+        category = SwitchActionCategory.ScreenAndPower,
         settingValue = 4,
         actionHandler = TorchLightSwitchActionHandler,
     ),
@@ -85,6 +93,8 @@ enum class SwitchButtonAction(
         key = KEY_SWITCH_SETTING_DARK_MODE,
         titleResId = R.string.pref_title_dark_mode,
         summaryResId = R.string.pref_summary_dark_mode,
+        iconResId = R.drawable.ic_dark_mode,
+        category = SwitchActionCategory.ScreenAndPower,
         settingValue = 5,
         actionHandler = DarkModeModeSwitchActionHandler,
     ),
@@ -93,6 +103,8 @@ enum class SwitchButtonAction(
         key = KEY_SWITCH_SETTING_POWER_SAVER,
         titleResId = R.string.pref_title_battery_saver_mode,
         summaryResId = R.string.pref_summary_battery_saver_mode,
+        iconResId = R.drawable.ic_battery_saver,
+        category = SwitchActionCategory.ScreenAndPower,
         settingValue = 6,
         actionHandler = PowerSaverModeSwitchActionHandler,
     ),
@@ -101,6 +113,8 @@ enum class SwitchButtonAction(
         key = KEY_SWITCH_SETTING_WORK_PROFILE,
         titleResId = R.string.pref_title_work_profile,
         summaryResId = R.string.pref_summary_work_profile,
+        iconResId = R.drawable.ic_work,
+        category = SwitchActionCategory.Quiet,
         settingValue = 7,
         actionHandler = WorkProfileSwitchActionHandler,
     ),
@@ -109,6 +123,8 @@ enum class SwitchButtonAction(
         key = KEY_SWITCH_SETTING_DO_NOTHING,
         titleResId = R.string.pref_title_do_nothing,
         summaryResId = R.string.pref_summary_do_nothing,
+        iconResId = R.drawable.ic_block,
+        category = SwitchActionCategory.Other,
         settingValue = 8,
         actionHandler = emptyActionHandler
     ),
@@ -117,6 +133,8 @@ enum class SwitchButtonAction(
         key = KEY_SWITCH_SETTING_SOUND_PROFILES,
         titleResId = R.string.pref_title_sound_profiles,
         summaryResId = R.string.pref_summary_sound_profiles,
+        iconResId = R.drawable.ic_vibration,
+        category = SwitchActionCategory.Quiet,
         settingValue = 9,
         actionHandler = SoundProfilesSwitchActionHandler,
     ),
@@ -125,6 +143,8 @@ enum class SwitchButtonAction(
         key = KEY_SWITCH_SETTING_BLUE_LIGHT_FILTER,
         titleResId = R.string.pref_title_blue_light_filter,
         summaryResId = R.string.pref_summary_blue_light_filter,
+        iconResId = R.drawable.ic_nightlight,
+        category = SwitchActionCategory.ScreenAndPower,
         settingValue = 10,
         actionHandler = BlueLightFilterSwitchActionHandler,
     ),
@@ -133,6 +153,8 @@ enum class SwitchButtonAction(
         key = KEY_SWITCH_SETTING_LAUNCH_APP,
         titleResId = R.string.pref_title_launch_app,
         summaryResId = R.string.pref_summary_launch_app,
+        iconResId = R.drawable.ic_apps,
+        category = SwitchActionCategory.Other,
         settingValue = 11,
         actionHandler = LaunchAppSwitchActionHandler,
     ),
@@ -141,6 +163,8 @@ enum class SwitchButtonAction(
         key = KEY_SWITCH_SETTING_NFC,
         titleResId = R.string.pref_title_nfc,
         summaryResId = R.string.pref_summary_nfc,
+        iconResId = R.drawable.ic_nfc,
+        category = SwitchActionCategory.ScreenAndPower,
         settingValue = 12,
         actionHandler = NfcSwitchActionHandler,
     ),
@@ -149,6 +173,8 @@ enum class SwitchButtonAction(
         key = KEY_SWITCH_SETTING_VPN,
         titleResId = R.string.pref_title_vpn,
         summaryResId = R.string.pref_summary_vpn,
+        iconResId = R.drawable.ic_vpn_key,
+        category = SwitchActionCategory.Other,
         settingValue = 13,
         actionHandler = VpnSwitchActionHandler,
     ),
@@ -176,31 +202,18 @@ enum class SwitchButtonAction(
 
 val SwitchButtonActions: List<SwitchButtonAction> = listOf(
     SwitchButtonAction.DoNotDisturb,
+    SwitchButtonAction.SoundProfiles,
     SwitchButtonAction.FlightMode,
+    SwitchButtonAction.WorkProfile,
     SwitchButtonAction.TorchLight,
     SwitchButtonAction.DarkMode,
-    SwitchButtonAction.PowerSaver,
-    SwitchButtonAction.WorkProfile,
-    SwitchButtonAction.SoundProfiles,
     SwitchButtonAction.BlueLightFilter,
+    SwitchButtonAction.PowerSaver,
     SwitchButtonAction.LaunchApp,
     SwitchButtonAction.Nfc,
     SwitchButtonAction.Vpn,
     SwitchButtonAction.DoNothing,
 )
 
-val SwitchButtonActionsFairphoneSprings: List<SwitchButtonAction> = listOf(
-    SwitchButtonAction.FairphoneMoments,
-    SwitchButtonAction.DoNotDisturb,
-    SwitchButtonAction.FlightMode,
-    SwitchButtonAction.TorchLight,
-    SwitchButtonAction.DarkMode,
-    SwitchButtonAction.PowerSaver,
-    SwitchButtonAction.WorkProfile,
-    SwitchButtonAction.SoundProfiles,
-    SwitchButtonAction.BlueLightFilter,
-    SwitchButtonAction.LaunchApp,
-    SwitchButtonAction.Nfc,
-    SwitchButtonAction.Vpn,
-    SwitchButtonAction.DoNothing,
-)
+val SwitchButtonActionsFairphoneSprings: List<SwitchButtonAction> =
+    listOf(SwitchButtonAction.FairphoneMoments) + SwitchButtonActions

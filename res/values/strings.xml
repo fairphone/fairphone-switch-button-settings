@@ -51,6 +51,10 @@
     <string name="switch_up">Switch Up</string>
     <string name="switch_down">Switch Down</string>
 
+    <string name="section_fairphone" translatable="false">Fairphone</string>
+    <string name="section_quiet">Quiet</string>
+    <string name="section_screen_and_power">Screen and power</string>
+
     <string name="disable_switch_to_change_setting_text">Disable switch before adjusting action assigned to it</string>
 
     <string-array name="switch_pref_entries">
