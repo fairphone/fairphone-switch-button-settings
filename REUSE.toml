@@ -41,4 +41,10 @@ precedence = "override"
 SPDX-FileCopyrightText = "Apache License 2.0"
 SPDX-License-Identifier = "Apache-2.0"
 
-
+[[annotations]]
+path = [
+    "res/font/dm_sans.ttf",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)"
+SPDX-License-Identifier = "OFL-1.1"

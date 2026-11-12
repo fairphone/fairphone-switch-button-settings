@@ -9,10 +9,15 @@
 package com.fairphone.settings.switchbutton.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
+import com.fairphone.settings.switchbutton.R
 
 val prefScreenHeaderTextStyle =
     TextStyle(
@@ -74,4 +79,50 @@ val Typography = Typography(
         letterSpacing = 0.5.sp
     )
     */
+)
+
+private const val DM_SANS_OPTICAL_SIZE = 14f
+
+@OptIn(ExperimentalTextApi::class)
+private fun dmSans(weight: FontWeight) = Font(
+    resId = R.font.dm_sans,
+    weight = weight,
+    variationSettings = FontVariation.Settings(
+        FontVariation.weight(weight.weight),
+        FontVariation.Setting("opsz", DM_SANS_OPTICAL_SIZE),
+    ),
+)
+
+val DmSans = FontFamily(
+    dmSans(FontWeight.Normal),
+    dmSans(FontWeight.Medium),
+)
+
+val appSelectorTitleTextStyle = TextStyle(
+    fontFamily = DmSans,
+    fontWeight = FontWeight.Medium,
+    fontSize = 20.sp,
+    lineHeight = 24.sp,
+)
+
+val appSelectorItemTextStyle = TextStyle(
+    fontFamily = DmSans,
+    fontWeight = FontWeight.Medium,
+    fontSize = 16.sp,
+    lineHeight = 24.sp,
+)
+
+val appSelectorLabelTextStyle = TextStyle(
+    fontFamily = DmSans,
+    fontWeight = FontWeight.Medium,
+    fontSize = 12.sp,
+    lineHeight = 16.8.sp,
+)
+
+val buttonTextStyle = TextStyle(
+    fontFamily = DmSans,
+    fontWeight = FontWeight.Medium,
+    fontSize = 18.sp,
+    lineHeight = 18.sp,
+    textAlign = TextAlign.Center,
 )
