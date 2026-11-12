@@ -26,6 +26,8 @@
     <string name="pref_summary_sound_profiles">Alternar entre perfis de som</string>
     <string name="pref_title_blue_light_filter">Filtro de luz azul</string>
     <string name="pref_summary_blue_light_filter">Liga/desliga o filtro de luz azul</string>
+    <string name="pref_title_nfc">NFC</string>
+    <string name="pref_summary_nfc">Liga/desliga o NFC</string>
     <string name="sound_profile_silent">Silencioso</string>
     <string name="sound_profile_vibrate">Vibração</string>
     <string name="sound_profile_loud">Som e vibração</string>

@@ -26,6 +26,8 @@
     <string name="pref_summary_sound_profiles">Växla mellan ljudprofiler</string>
     <string name="pref_title_blue_light_filter">Blåljusfilter</string>
     <string name="pref_summary_blue_light_filter">Slår på/av blåljusfilter</string>
+    <string name="pref_title_nfc">NFC</string>
+    <string name="pref_summary_nfc">Slår på/av NFC</string>
     <string name="sound_profile_silent">Ljudlös</string>
     <string name="sound_profile_vibrate">Vibration</string>
     <string name="sound_profile_loud">Ljud och vibration</string>

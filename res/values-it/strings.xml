@@ -26,6 +26,8 @@
     <string name="pref_summary_sound_profiles">Passa tra i profili audio</string>
     <string name="pref_title_blue_light_filter">Filtro luce blu</string>
     <string name="pref_summary_blue_light_filter">Attiva/disattiva il filtro luce blu</string>
+    <string name="pref_title_nfc">NFC</string>
+    <string name="pref_summary_nfc">Attiva/disattiva l\'NFC</string>
     <string name="sound_profile_silent">Silenzioso</string>
     <string name="sound_profile_vibrate">Vibrazione</string>
     <string name="sound_profile_loud">Suono e vibrazione</string>

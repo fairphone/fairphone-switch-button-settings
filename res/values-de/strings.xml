@@ -26,6 +26,8 @@
     <string name="pref_summary_sound_profiles">Zwischen Tonprofilen wechseln</string>
     <string name="pref_title_blue_light_filter">Blaulichtfilter</string>
     <string name="pref_summary_blue_light_filter">Blaulichtfilter ein-/ausschalten</string>
+    <string name="pref_title_nfc">NFC</string>
+    <string name="pref_summary_nfc">NFC ein-/ausschalten</string>
     <string name="sound_profile_silent">Lautlos</string>
     <string name="sound_profile_vibrate">Vibrieren</string>
     <string name="sound_profile_loud">Tönen und vibrieren</string>

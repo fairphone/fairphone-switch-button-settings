@@ -16,6 +16,7 @@ import com.fairphone.settings.switchbutton.action.DoNotDisturbSwitchActionHandle
 import com.fairphone.settings.switchbutton.action.FairphoneMomentsSwitchActionHandler
 import com.fairphone.settings.switchbutton.action.FlightModeSwitchActionHandler
 import com.fairphone.settings.switchbutton.action.LaunchAppSwitchActionHandler
+import com.fairphone.settings.switchbutton.action.NfcSwitchActionHandler
 import com.fairphone.settings.switchbutton.action.PowerSaverModeSwitchActionHandler
 import com.fairphone.settings.switchbutton.action.SoundProfilesSwitchActionHandler
 import com.fairphone.settings.switchbutton.action.SwitchActionHandler
@@ -34,6 +35,7 @@ const val KEY_SWITCH_SETTING_WORK_PROFILE = "setting_switch_work_profile"
 const val KEY_SWITCH_SETTING_SOUND_PROFILES = "setting_switch_sound_profiles"
 const val KEY_SWITCH_SETTING_BLUE_LIGHT_FILTER = "setting_switch_blue_light_filter"
 const val KEY_SWITCH_SETTING_LAUNCH_APP = "setting_switch_launch_app"
+const val KEY_SWITCH_SETTING_NFC = "setting_switch_nfc"
 
 enum class SwitchButtonAction(
     val key: String,
@@ -132,6 +134,14 @@ enum class SwitchButtonAction(
         settingValue = 11,
         actionHandler = LaunchAppSwitchActionHandler,
     ),
+
+    Nfc(
+        key = KEY_SWITCH_SETTING_NFC,
+        titleResId = R.string.pref_title_nfc,
+        summaryResId = R.string.pref_summary_nfc,
+        settingValue = 12,
+        actionHandler = NfcSwitchActionHandler,
+    ),
     ;
 
     companion object {
@@ -147,6 +157,7 @@ enum class SwitchButtonAction(
             9 -> SoundProfiles
             10 -> BlueLightFilter
             11 -> LaunchApp
+            12 -> Nfc
             else -> null
         }
     }
@@ -162,6 +173,7 @@ val SwitchButtonActions: List<SwitchButtonAction> = listOf(
     SwitchButtonAction.SoundProfiles,
     SwitchButtonAction.BlueLightFilter,
     SwitchButtonAction.LaunchApp,
+    SwitchButtonAction.Nfc,
     SwitchButtonAction.DoNothing,
 )
 
@@ -176,5 +188,6 @@ val SwitchButtonActionsFairphoneSprings: List<SwitchButtonAction> = listOf(
     SwitchButtonAction.SoundProfiles,
     SwitchButtonAction.BlueLightFilter,
     SwitchButtonAction.LaunchApp,
+    SwitchButtonAction.Nfc,
     SwitchButtonAction.DoNothing,
 )

@@ -26,6 +26,8 @@
     <string name="pref_summary_sound_profiles">Schakelen tussen geluidsprofielen</string>
     <string name="pref_title_blue_light_filter">Blauwlichtfilter</string>
     <string name="pref_summary_blue_light_filter">Zet blauwlichtfilter aan/uit</string>
+    <string name="pref_title_nfc">NFC</string>
+    <string name="pref_summary_nfc">Zet NFC aan/uit</string>
     <string name="sound_profile_silent">Stil</string>
     <string name="sound_profile_vibrate">Trillen</string>
     <string name="sound_profile_loud">Geluid en trillen</string>

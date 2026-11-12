@@ -26,6 +26,8 @@
     <string name="pref_summary_sound_profiles">Bytt mellom lydprofiler</string>
     <string name="pref_title_blue_light_filter">Blått lys-filter</string>
     <string name="pref_summary_blue_light_filter">Slår av/på blått lys-filter</string>
+    <string name="pref_title_nfc">NFC</string>
+    <string name="pref_summary_nfc">Slår av/på NFC</string>
     <string name="sound_profile_silent">Lydløs</string>
     <string name="sound_profile_vibrate">Vibrering</string>
     <string name="sound_profile_loud">Lyd og vibrasjon</string>
