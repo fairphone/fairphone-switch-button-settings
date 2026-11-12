@@ -9,25 +9,15 @@
 
 <resources>
     <string name="pref_summary_switch_button">Passt die mit dem Switch verbundene Aktion an</string>
-    <string name="pref_summary_digital_detox">Schaltet Fairphone Moments ein/aus</string>
     <string name="pref_title_do_not_disturb">Bitte nicht stören</string>
-    <string name="pref_summary_do_not_disturb">Schaltet „Bitte nicht stören“ ein/aus</string>
     <string name="pref_title_flight_mode">Flugmodus</string>
-    <string name="pref_summary_flight_mode">Schaltet den Flugmodus ein/aus</string>
     <string name="pref_title_torch_light">Taschenlampe</string>
-    <string name="pref_summary_torch_light">Schaltet die Taschenlampe ein/aus</string>
     <string name="pref_title_dark_mode">Dunkel- und Hellmodus</string>
-    <string name="pref_summary_dark_mode">Wechselt zwischen Dunkel- und Hellmodus</string>
     <string name="pref_title_battery_saver_mode">Energiesparmodus</string>
-    <string name="pref_summary_battery_saver_mode">Schaltet den Energiesparmodus ein/aus</string>
-    <string name="disable_switch_to_change_setting_text">Deaktiviere den Switch, bevor du die ihm zugewiesene Aktion anpasst</string>
 
     <string name="pref_title_sound_profiles">Tonprofile</string>
-    <string name="pref_summary_sound_profiles">Zwischen Tonprofilen wechseln</string>
     <string name="pref_title_blue_light_filter">Blaulichtfilter</string>
-    <string name="pref_summary_blue_light_filter">Blaulichtfilter ein-/ausschalten</string>
     <string name="pref_title_nfc">NFC</string>
-    <string name="pref_summary_nfc">NFC ein-/ausschalten</string>
     <string name="sound_profile_silent">Lautlos</string>
     <string name="sound_profile_vibrate">Vibrieren</string>
     <string name="sound_profile_loud">Tönen und vibrieren</string>
@@ -35,9 +25,7 @@
     <string name="switch_down">Unten</string>
 
     <string name="pref_title_work_profile">Arbeitsprofil</string>
-    <string name="pref_summary_work_profile">Aktiviert/deaktiviert das Arbeitsprofil</string>
     <string name="pref_title_do_nothing">Nichts tun</string>
-    <string name="pref_summary_do_nothing">Deaktiviert die Switch</string>
 
     <string name="pref_title_launch_app">App öffnen</string>
     <string name="pref_summary_launch_app">Öffnet eine App mit der Switch</string>

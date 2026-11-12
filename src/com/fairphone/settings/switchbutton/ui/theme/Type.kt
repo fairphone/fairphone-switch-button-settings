@@ -43,14 +43,6 @@ val SettingsRowTitleTextStyle = TextStyle(
     lineHeight = 26.sp,
 )
 
-val prefScreenHeaderTextStyle =
-    TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 36.sp,
-        lineHeight = 28.sp
-    )
-
 val prefTitleTextStyle =
     TextStyle(
         fontFamily = FontFamily.Default,

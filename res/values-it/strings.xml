@@ -9,25 +9,15 @@
 
 <resources>
     <string name="pref_summary_switch_button">Scegli l\'azione associata allo Switch</string>
-    <string name="pref_summary_digital_detox">Attiva/disattiva Fairphone Moments</string>
     <string name="pref_title_do_not_disturb">Non disturbare</string>
-    <string name="pref_summary_do_not_disturb">Attiva/disattiva Non disturbare</string>
     <string name="pref_title_flight_mode">Modalità aereo</string>
-    <string name="pref_summary_flight_mode">Attiva/disattiva la Modalità aereo</string>
     <string name="pref_title_torch_light">Torcia</string>
-    <string name="pref_summary_torch_light">Accende/spegne la torcia</string>
     <string name="pref_title_dark_mode">Tema Scuro / Chiaro</string>
-    <string name="pref_summary_dark_mode">Passa dal tema scuro a quello chiaro</string>
     <string name="pref_title_battery_saver_mode">Risparmio energetico</string>
-    <string name="pref_summary_battery_saver_mode">Attiva/disattiva il risparmio energetico</string>
-    <string name="disable_switch_to_change_setting_text">Disabilita lo switch prima di modificare l\'azione ad esso assegnata</string>
 
     <string name="pref_title_sound_profiles">Profili audio</string>
-    <string name="pref_summary_sound_profiles">Passa tra i profili audio</string>
     <string name="pref_title_blue_light_filter">Filtro luce blu</string>
-    <string name="pref_summary_blue_light_filter">Attiva/disattiva il filtro luce blu</string>
     <string name="pref_title_nfc">NFC</string>
-    <string name="pref_summary_nfc">Attiva/disattiva l\'NFC</string>
     <string name="sound_profile_silent">Silenzioso</string>
     <string name="sound_profile_vibrate">Vibrazione</string>
     <string name="sound_profile_loud">Suono e vibrazione</string>
@@ -35,9 +25,7 @@
     <string name="switch_down">Giù</string>
 
     <string name="pref_title_work_profile">Profilo di lavoro</string>
-    <string name="pref_summary_work_profile">Attiva/disattiva il profilo di lavoro</string>
     <string name="pref_title_do_nothing">Nessuna azione</string>
-    <string name="pref_summary_do_nothing">Disattiva il Switch</string>
 
     <string name="pref_title_launch_app">Apri app</string>
     <string name="pref_summary_launch_app">Apre un\'app con il Switch</string>

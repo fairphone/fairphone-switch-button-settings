@@ -11,6 +11,8 @@ package com.fairphone.settings.switchbutton.ui.screen
 import android.app.Application
 import android.content.Context
 import android.util.Log
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -20,6 +22,7 @@ import com.fairphone.settings.switchbutton.R
 import com.fairphone.settings.switchbutton.data.model.AppInfo
 import com.fairphone.settings.switchbutton.data.model.LaunchAppMode
 import com.fairphone.settings.switchbutton.data.model.SoundProfile
+import com.fairphone.settings.switchbutton.data.model.SwitchActionCategory
 import com.fairphone.settings.switchbutton.data.model.SwitchButtonAction
 import com.fairphone.settings.switchbutton.data.model.SwitchState
 import com.fairphone.settings.switchbutton.data.model.VpnError
@@ -160,6 +163,8 @@ class SwitchButtonSettingsViewModel(
                 key = it.key,
                 titleResId = it.titleResId,
                 summaryResId = it.summaryResId,
+                iconResId = it.iconResId,
+                category = it.category,
             )
         }
     }
@@ -349,8 +354,10 @@ data class VpnUiState(
 
 data class SwitchActionSetting(
     val key: String,
-    val titleResId: Int,
-    val summaryResId: Int,
+    @StringRes val titleResId: Int,
+    @StringRes val summaryResId: Int?,
+    @DrawableRes val iconResId: Int?,
+    val category: SwitchActionCategory,
 )
 
 sealed class UiEvent {

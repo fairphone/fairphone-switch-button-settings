@@ -9,25 +9,15 @@
 
 <resources>
     <string name="pref_summary_switch_button">Justera åtgärden som är kopplad till omkopplaren</string>
-    <string name="pref_summary_digital_detox">sätter på/stänger av Fairphone Moments</string>
     <string name="pref_title_do_not_disturb">Stör ej</string>
-    <string name="pref_summary_do_not_disturb">Slår på/stänger av Stör ej</string>
     <string name="pref_title_flight_mode">Flygplansläge</string>
-    <string name="pref_summary_flight_mode">Slår på/stänger av flygläget</string>
     <string name="pref_title_torch_light">Ficklampa</string>
-    <string name="pref_summary_torch_light">Sätter på/stänger av ficklampan</string>
     <string name="pref_title_dark_mode">Mörkt och ljust läge</string>
-    <string name="pref_summary_dark_mode">Växla mellan mörkt och ljust läge</string>
     <string name="pref_title_battery_saver_mode">Batterisparläge</string>
-    <string name="pref_summary_battery_saver_mode">Slår på/stänger av batterisparläget</string>
-    <string name="disable_switch_to_change_setting_text">Inaktivera omkopplaren innan du justerar den tilldelade åtgärden</string>
 
     <string name="pref_title_sound_profiles">Ljudprofiler</string>
-    <string name="pref_summary_sound_profiles">Växla mellan ljudprofiler</string>
     <string name="pref_title_blue_light_filter">Blåljusfilter</string>
-    <string name="pref_summary_blue_light_filter">Slår på/av blåljusfilter</string>
     <string name="pref_title_nfc">NFC</string>
-    <string name="pref_summary_nfc">Slår på/av NFC</string>
     <string name="sound_profile_silent">Ljudlös</string>
     <string name="sound_profile_vibrate">Vibration</string>
     <string name="sound_profile_loud">Ljud och vibration</string>
@@ -35,9 +25,7 @@
     <string name="switch_down">Ned</string>
 
     <string name="pref_title_work_profile">Arbetsprofil</string>
-    <string name="pref_summary_work_profile">Aktiverar/inaktiverar arbetsprofilen</string>
     <string name="pref_title_do_nothing">Gör ingenting</string>
-    <string name="pref_summary_do_nothing">Inaktiverar Switch</string>
 
     <string name="pref_title_launch_app">Öppna app</string>
     <string name="pref_summary_launch_app">Öppnar en app med Switch</string>

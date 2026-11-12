@@ -43,7 +43,7 @@ const val KEY_SWITCH_SETTING_VPN = "setting_switch_vpn"
 enum class SwitchButtonAction(
     val key: String,
     @StringRes val titleResId: Int,
-    @StringRes val summaryResId: Int,
+    @StringRes val summaryResId: Int? = null,
     @DrawableRes val iconResId: Int?,
     val category: SwitchActionCategory,
     val settingValue: Int,
@@ -52,7 +52,7 @@ enum class SwitchButtonAction(
     FairphoneMoments(
         key = KEY_SWITCH_SETTING_FAIRPHONE_MOMENTS,
         titleResId = R.string.pref_title_digital_detox,
-        summaryResId = R.string.pref_summary_digital_detox,
+        summaryResId = R.string.action_summary_moments,
         iconResId = null,
         category = SwitchActionCategory.Fairphone,
         settingValue = 1,
@@ -62,7 +62,7 @@ enum class SwitchButtonAction(
     DoNotDisturb(
         key = KEY_SWITCH_SETTING_DO_NOT_DISTURB,
         titleResId = R.string.pref_title_do_not_disturb,
-        summaryResId = R.string.pref_summary_do_not_disturb,
+        summaryResId = R.string.action_summary_do_not_disturb,
         iconResId = R.drawable.ic_do_not_disturb_on,
         category = SwitchActionCategory.Quiet,
         settingValue = 2,
@@ -72,7 +72,6 @@ enum class SwitchButtonAction(
     FlightMode(
         key = KEY_SWITCH_SETTING_FLIGHT_MODE,
         titleResId = R.string.pref_title_flight_mode,
-        summaryResId = R.string.pref_summary_flight_mode,
         iconResId = R.drawable.ic_airplanemode_active,
         category = SwitchActionCategory.Quiet,
         settingValue = 3,
@@ -82,7 +81,6 @@ enum class SwitchButtonAction(
     TorchLight(
         key = KEY_SWITCH_SETTING_TORCH_LIGHT,
         titleResId = R.string.pref_title_torch_light,
-        summaryResId = R.string.pref_summary_torch_light,
         iconResId = R.drawable.ic_flashlight_on,
         category = SwitchActionCategory.ScreenAndPower,
         settingValue = 4,
@@ -92,7 +90,6 @@ enum class SwitchButtonAction(
     DarkMode(
         key = KEY_SWITCH_SETTING_DARK_MODE,
         titleResId = R.string.pref_title_dark_mode,
-        summaryResId = R.string.pref_summary_dark_mode,
         iconResId = R.drawable.ic_dark_mode,
         category = SwitchActionCategory.ScreenAndPower,
         settingValue = 5,
@@ -102,7 +99,6 @@ enum class SwitchButtonAction(
     PowerSaver(
         key = KEY_SWITCH_SETTING_POWER_SAVER,
         titleResId = R.string.pref_title_battery_saver_mode,
-        summaryResId = R.string.pref_summary_battery_saver_mode,
         iconResId = R.drawable.ic_battery_saver,
         category = SwitchActionCategory.ScreenAndPower,
         settingValue = 6,
@@ -112,7 +108,6 @@ enum class SwitchButtonAction(
     WorkProfile(
         key = KEY_SWITCH_SETTING_WORK_PROFILE,
         titleResId = R.string.pref_title_work_profile,
-        summaryResId = R.string.pref_summary_work_profile,
         iconResId = R.drawable.ic_work,
         category = SwitchActionCategory.Quiet,
         settingValue = 7,
@@ -122,7 +117,7 @@ enum class SwitchButtonAction(
     DoNothing(
         key = KEY_SWITCH_SETTING_DO_NOTHING,
         titleResId = R.string.pref_title_do_nothing,
-        summaryResId = R.string.pref_summary_do_nothing,
+        summaryResId = R.string.action_summary_nothing,
         iconResId = R.drawable.ic_block,
         category = SwitchActionCategory.Other,
         settingValue = 8,
@@ -132,7 +127,6 @@ enum class SwitchButtonAction(
     SoundProfiles(
         key = KEY_SWITCH_SETTING_SOUND_PROFILES,
         titleResId = R.string.pref_title_sound_profiles,
-        summaryResId = R.string.pref_summary_sound_profiles,
         iconResId = R.drawable.ic_vibration,
         category = SwitchActionCategory.Quiet,
         settingValue = 9,
@@ -142,7 +136,6 @@ enum class SwitchButtonAction(
     BlueLightFilter(
         key = KEY_SWITCH_SETTING_BLUE_LIGHT_FILTER,
         titleResId = R.string.pref_title_blue_light_filter,
-        summaryResId = R.string.pref_summary_blue_light_filter,
         iconResId = R.drawable.ic_nightlight,
         category = SwitchActionCategory.ScreenAndPower,
         settingValue = 10,
@@ -162,7 +155,6 @@ enum class SwitchButtonAction(
     Nfc(
         key = KEY_SWITCH_SETTING_NFC,
         titleResId = R.string.pref_title_nfc,
-        summaryResId = R.string.pref_summary_nfc,
         iconResId = R.drawable.ic_nfc,
         category = SwitchActionCategory.ScreenAndPower,
         settingValue = 12,

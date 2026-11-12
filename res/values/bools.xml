@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2026 FairPhone B.V.
+  ~
+  ~ SPDX-FileCopyrightText: 2026. FairPhone B.V.
+  ~
+  ~ SPDX-License-Identifier: EUPL-1.2
+  -->
+
+<resources>
+    <!-- Edge of the hardware switch, seen from the front: false = right (FP6), true = left.
+         Override per device with a resource overlay. -->
+    <bool name="switch_on_left_edge">false</bool>
+</resources>

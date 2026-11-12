@@ -9,25 +9,15 @@
 
 <resources>
     <string name="pref_summary_switch_button">Juster handlingen knyttet til bryteren</string>
-    <string name="pref_summary_digital_detox">Slår på/av Fairphone Moments</string>
     <string name="pref_title_do_not_disturb">Ikke forstyrr</string>
-    <string name="pref_summary_do_not_disturb">Slår på/av Ikke forstyrr</string>
     <string name="pref_title_flight_mode">Flymodus</string>
-    <string name="pref_summary_flight_mode">Slår flymodus på/av</string>
     <string name="pref_title_torch_light">Lommelykt</string>
-    <string name="pref_summary_torch_light">Slår på/av lommelykten</string>
     <string name="pref_title_dark_mode">Mørk og lys modus</string>
-    <string name="pref_summary_dark_mode">Bytte mellom mørk og lys modus</string>
     <string name="pref_title_battery_saver_mode">Batterisparing</string>
-    <string name="pref_summary_battery_saver_mode">Slår på/av batterisparing</string>
-    <string name="disable_switch_to_change_setting_text">Deaktiver bryteren før du justerer handlingen som er tilordnet den</string>
 
     <string name="pref_title_sound_profiles">Lydprofiler</string>
-    <string name="pref_summary_sound_profiles">Bytt mellom lydprofiler</string>
     <string name="pref_title_blue_light_filter">Blått lys-filter</string>
-    <string name="pref_summary_blue_light_filter">Slår av/på blått lys-filter</string>
     <string name="pref_title_nfc">NFC</string>
-    <string name="pref_summary_nfc">Slår av/på NFC</string>
     <string name="sound_profile_silent">Lydløs</string>
     <string name="sound_profile_vibrate">Vibrering</string>
     <string name="sound_profile_loud">Lyd og vibrasjon</string>
@@ -35,9 +25,7 @@
     <string name="switch_down">Ned</string>
 
     <string name="pref_title_work_profile">Arbeidsprofil</string>
-    <string name="pref_summary_work_profile">Aktiverer/deaktiverer arbeidsprofilen</string>
     <string name="pref_title_do_nothing">Gjør ingenting</string>
-    <string name="pref_summary_do_nothing">Deaktiverer Switch</string>
 
     <string name="pref_title_launch_app">Åpne app</string>
     <string name="pref_summary_launch_app">Åpner en app med Switch</string>

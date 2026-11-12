@@ -9,25 +9,15 @@
 
 <resources>
     <string name="pref_summary_switch_button">Ajusta la acción asociada con el Switch</string>
-    <string name="pref_summary_digital_detox">Activa/desactiva Fairphone Moments</string>
     <string name="pref_title_do_not_disturb">No molestar</string>
-    <string name="pref_summary_do_not_disturb">Activa/desactiva No molestar</string>
     <string name="pref_title_flight_mode">Modo avión</string>
-    <string name="pref_summary_flight_mode">Activa/desactiva el modo avión</string>
     <string name="pref_title_torch_light">Linterna</string>
-    <string name="pref_summary_torch_light">Anciende/apaga la linterna</string>
     <string name="pref_title_dark_mode">Tema oscuro y claro</string>
-    <string name="pref_summary_dark_mode">Cambia entre tema oscuro y claro</string>
     <string name="pref_title_battery_saver_mode">Ahorro de batería</string>
-    <string name="pref_summary_battery_saver_mode">Activa/desactiva el ahorro de batería</string>
-    <string name="disable_switch_to_change_setting_text">Deshabilita el switch antes de ajustar la acción asignada</string>
 
     <string name="pref_title_sound_profiles">Perfiles de sonido</string>
-    <string name="pref_summary_sound_profiles">Cambia entre perfiles de sonido</string>
     <string name="pref_title_blue_light_filter">Filtro de luz azul</string>
-    <string name="pref_summary_blue_light_filter">Activa/desactiva el filtro de luz azul</string>
     <string name="pref_title_nfc">NFC</string>
-    <string name="pref_summary_nfc">Activa/desactiva el NFC</string>
     <string name="sound_profile_silent">Silencio</string>
     <string name="sound_profile_vibrate">Vibración</string>
     <string name="sound_profile_loud">Sonido y vibración</string>
@@ -35,9 +25,7 @@
     <string name="switch_down">Abajo</string>
 
     <string name="pref_title_work_profile">Perfil de trabajo</string>
-    <string name="pref_summary_work_profile">Activa/desactiva el perfil de trabajo</string>
     <string name="pref_title_do_nothing">No hacer nada</string>
-    <string name="pref_summary_do_nothing">Desactiva el Switch</string>
 
     <string name="pref_title_launch_app">Abrir aplicación</string>
     <string name="pref_summary_launch_app">Abre una aplicación con el Switch</string>

@@ -9,35 +9,42 @@
 package com.fairphone.settings.switchbutton.ui.screen
 
 import android.content.Intent
+import android.content.res.Configuration
 import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.booleanResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -51,15 +58,25 @@ import com.fairphone.settings.switchbutton.data.model.SwitchButtonAction
 import com.fairphone.settings.switchbutton.data.model.SwitchState
 import com.fairphone.settings.switchbutton.data.model.VpnInfo
 import com.fairphone.settings.switchbutton.ui.component.AppSetting
+import com.fairphone.settings.switchbutton.ui.component.ConnectedToggleGroup
 import com.fairphone.settings.switchbutton.ui.component.DropdownSetting
-import com.fairphone.settings.switchbutton.ui.component.RadioButtonSetting
+import com.fairphone.settings.switchbutton.ui.component.SettingsListGroup
+import com.fairphone.settings.switchbutton.ui.component.SettingsRadioRow
+import com.fairphone.settings.switchbutton.ui.component.SettingsRowIcon
+import com.fairphone.settings.switchbutton.ui.component.SettingsSectionFooter
+import com.fairphone.settings.switchbutton.ui.component.SettingsSectionHeader
+import com.fairphone.settings.switchbutton.ui.component.SwitchCard
+import com.fairphone.settings.switchbutton.ui.component.ToggleOption
 import com.fairphone.settings.switchbutton.ui.component.VpnSetting
 import com.fairphone.settings.switchbutton.ui.theme.SwitchButtonSettingsTheme
-import com.fairphone.settings.switchbutton.ui.theme.prefScreenHeaderTextStyle
-import com.fairphone.settings.switchbutton.ui.theme.prefSummaryTextStyle
 import com.fairphone.settings.switchbutton.util.SwitchButtonSettingsUtils
 
-@OptIn(ExperimentalMaterial3Api::class)
+private val SoundProfileOrder = listOf(
+    SoundProfile.VIBRATE,
+    SoundProfile.SILENT,
+    SoundProfile.RING_AND_VIBRATE,
+)
+
 @Composable
 fun SwitchButtonSettings(
     onNavigateBack: () -> Unit,
@@ -73,30 +90,55 @@ fun SwitchButtonSettings(
     }
 
     Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {},
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                            contentDescription = null,
-                            modifier = Modifier.padding(start = 16.dp)
-                        )
-                    }
-                }
-            )
-        },
-        modifier = Modifier.fillMaxSize()
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        topBar = { SwitchTopAppBar(onNavigateBack = onNavigateBack) },
+        modifier = Modifier.fillMaxSize(),
     ) { innerPadding ->
-        Box(modifier = Modifier.padding(innerPadding)) {
-            SwitchButtonSettingsScreen(viewModel)
-        }
+        SwitchButtonSettingsScreen(viewModel, contentPadding = innerPadding)
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SwitchButtonSettingsScreen(viewModel: SwitchButtonSettingsViewModel) {
+private fun SwitchTopAppBar(onNavigateBack: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    TopAppBar(
+        title = {
+            Text(
+                text = stringResource(R.string.pref_title_switch_button),
+                style = MaterialTheme.typography.titleLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        },
+        navigationIcon = {
+            IconButton(
+                onClick = onNavigateBack,
+                colors = IconButtonDefaults.iconButtonColors(
+                    containerColor = colors.surfaceContainerHighest,
+                    contentColor = colors.onSurface,
+                ),
+                modifier = Modifier.padding(start = 8.dp),
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_arrow_back),
+                    contentDescription = stringResource(R.string.navigate_up),
+                )
+            }
+        },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = colors.surfaceContainer,
+            scrolledContainerColor = colors.surfaceContainer,
+            titleContentColor = colors.onSurface,
+        ),
+    )
+}
+
+@Composable
+fun SwitchButtonSettingsScreen(
+    viewModel: SwitchButtonSettingsViewModel,
+    contentPadding: PaddingValues = PaddingValues(),
+) {
     val context = LocalContext.current.applicationContext
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -114,7 +156,8 @@ fun SwitchButtonSettingsScreen(viewModel: SwitchButtonSettingsViewModel) {
     SwitchButtonSettingsScreen(
         actions = uiState.switchButtonActions,
         selectedSetting = uiState.selectedSwitchButtonAction,
-        enabled = uiState.switchState == SwitchState.UP || uiState.switchState == SwitchState.ERROR,
+        switchState = uiState.switchState,
+        switchOnLeftEdge = booleanResource(R.bool.switch_on_left_edge),
         onSettingSelected = { setting ->
             viewModel.onUiEvent(UiEvent.SwitchActionSelected(setting))
         },
@@ -134,11 +177,11 @@ fun SwitchButtonSettingsScreen(viewModel: SwitchButtonSettingsViewModel) {
             viewModel.onUiEvent(UiEvent.LaunchAppModeSelected(it))
         },
         vpn = uiState.vpn,
-        showVpnError = uiState.switchState == SwitchState.ERROR,
         onVpnSelected = { viewModel.onUiEvent(UiEvent.VpnSelected(it)) },
         onOpenVpnSettings = {
             context.startActivity(Intent(Settings.ACTION_VPN_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         },
+        contentPadding = contentPadding,
     )
 }
 
@@ -146,155 +189,264 @@ fun SwitchButtonSettingsScreen(viewModel: SwitchButtonSettingsViewModel) {
 fun SwitchButtonSettingsScreen(
     actions: List<SwitchActionSetting>,
     selectedSetting: String,
-    enabled: Boolean,
+    switchState: SwitchState,
+    switchOnLeftEdge: Boolean,
     onSettingSelected: (SwitchActionSetting) -> Unit,
-    soundProfileOptions: Pair<SoundProfile, SoundProfile>? = null,
     onSoundUpSelected: (SoundProfile) -> Unit,
     onSoundDownSelected: (SoundProfile) -> Unit,
+    soundProfileOptions: Pair<SoundProfile, SoundProfile>? = null,
     launchAppName: String? = null,
     onLaunchAppClick: () -> Unit = {},
     launchAppMode: LaunchAppMode? = null,
     onLaunchAppModeSelected: (LaunchAppMode) -> Unit = {},
     vpn: VpnUiState = VpnUiState(),
-    showVpnError: Boolean = false,
     onVpnSelected: (VpnInfo) -> Unit = {},
     onOpenVpnSettings: () -> Unit = {},
+    contentPadding: PaddingValues = PaddingValues(),
 ) {
-    val scrollState = rememberScrollState()
+    val enabled = switchState == SwitchState.UP || switchState == SwitchState.ERROR
+    val switchDown = switchState == SwitchState.DOWN || switchState == SwitchState.PENDING_DOWN
+    val selectedAction = actions.find { it.key == selectedSetting }
 
     Column(
-        horizontalAlignment = Alignment.Start,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .verticalScroll(scrollState)
-            .padding(start = 16.dp, end = 16.dp, bottom = 16.dp, top = 32.dp)
-
+            .verticalScroll(rememberScrollState())
+            .padding(contentPadding)
+            .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
     ) {
-        Text(
-            text = stringResource(R.string.pref_title_switch_button),
-            style = prefScreenHeaderTextStyle,
-            modifier = Modifier
-                .padding(horizontal = 8.dp, vertical = 8.dp),
+        val nothingSelected = selectedSetting == SwitchButtonAction.DoNothing.key
+        SwitchCard(
+            where = stringResource(
+                if (switchOnLeftEdge) R.string.switch_card_edge_left else R.string.switch_card_edge_right
+            ),
+            action = if (nothingSelected || selectedAction == null) {
+                stringResource(R.string.switch_card_flip_down_nothing)
+            } else {
+                stringResource(R.string.switch_card_flip_down, stringResource(selectedAction.titleResId))
+            },
+            hint = stringResource(
+                if (nothingSelected) R.string.switch_card_choose_below else R.string.switch_card_flip_up_to_stop
+            ),
+            switchOnLeftEdge = switchOnLeftEdge,
+            switchDown = switchDown,
         )
 
         if (!enabled) {
-            Box(Modifier.fillMaxWidth()) {
-                Text(
-                    text = stringResource(R.string.disable_switch_to_change_setting_text),
-                    style = prefSummaryTextStyle,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .background(
-                            MaterialTheme.colorScheme.surfaceContainer,
-                            RoundedCornerShape(10.dp)
-                        )
-                        .fillMaxWidth()
-                        .padding(vertical = 10.dp)
-                )
-            }
+            SettingsSectionFooter(text = stringResource(R.string.switch_locked_notice))
         }
 
-        Column(
-            horizontalAlignment = Alignment.Start,
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            actions.forEach { action ->
-                // Refactor this and make it more generic
-                if (action.key == SwitchButtonAction.SoundProfiles.key) {
-                    val soundProfiles = SoundProfile.entries.toTypedArray()
-                    RadioButtonSetting(
-                        title = stringResource(action.titleResId),
-                        summary = stringResource(action.summaryResId),
-                        selected = selectedSetting == action.key,
-                        enabled = enabled,
-                        onRadioButtonClicked = { onSettingSelected(action) },
-                        options = soundProfiles.map { stringResource(it.titleResId) },
-                        switchUpSelectedOption = soundProfileOptions?.first?.ordinal,
-                        switchDownSelectedOption = soundProfileOptions?.second?.ordinal,
-                        onSwitchUpOptionSelected = { onSoundUpSelected(soundProfiles[it]) },
-                        onSwitchDownOptionSelected = { onSoundDownSelected(soundProfiles[it]) },
-                    )
-                } else if (action.key == SwitchButtonAction.LaunchApp.key) {
-                    RadioButtonSetting(
-                        title = stringResource(action.titleResId),
-                        summary = stringResource(action.summaryResId),
-                        selected = selectedSetting == action.key,
-                        enabled = enabled,
-                        onRadioButtonClicked = { onSettingSelected(action) },
-                        selectedContent = {
-                            AppSetting(
-                                title = stringResource(R.string.pref_launch_app_setting_title),
-                                summary = launchAppName
-                                    ?: stringResource(R.string.pref_launch_app_none_selected),
-                                enabled = enabled,
-                                onClick = onLaunchAppClick,
-                                modifier = Modifier.padding(top = 8.dp),
-                            )
-                            if (LaunchAppModes.size > 1) {
-                                DropdownSetting(
-                                    title = stringResource(R.string.pref_launch_app_mode_title),
-                                    options = LaunchAppModes.map { stringResource(it.titleResId) },
-                                    selectedOption = LaunchAppModes.indexOf(launchAppMode)
-                                        .takeIf { it >= 0 },
-                                    modifier = Modifier.padding(top = 8.dp),
-                                    enabled = enabled,
-                                    onOptionSelected = { onLaunchAppModeSelected(LaunchAppModes[it]) },
-                                )
-                            }
-                        },
-                    )
-                } else if (action.key == SwitchButtonAction.Vpn.key) {
-                    VpnSetting(
-                        title = stringResource(action.titleResId),
-                        summary = stringResource(action.summaryResId),
-                        selected = selectedSetting == action.key,
-                        enabled = enabled,
-                        vpns = vpn.vpns,
-                        selectedVpnKey = vpn.selectedKey,
-                        alwaysOnSetByUser = vpn.alwaysOnSetByUser,
-                        error = vpn.error.takeIf { showVpnError },
-                        onRadioButtonClicked = { onSettingSelected(action) },
-                        onVpnSelected = onVpnSelected,
-                        onOpenVpnSettings = onOpenVpnSettings,
-                    )
+        actions
+            .groupBy { it.category }
+            .toList()
+            .sortedBy { (category, _) -> category.ordinal }
+            .forEach { (category, categoryActions) ->
+                val headerResId = category.titleResId
+                if (headerResId != null) {
+                    SettingsSectionHeader(text = stringResource(headerResId))
                 } else {
-                    RadioButtonSetting(
-                        title = stringResource(action.titleResId),
-                        summary = stringResource(action.summaryResId),
-                        selected = selectedSetting == action.key,
-                        enabled = enabled,
-                        onRadioButtonClicked = { onSettingSelected(action) },
-                        options = null,
-                    )
+                    Spacer(Modifier.height(16.dp))
+                }
+
+                SettingsListGroup {
+                    categoryActions.forEach { action ->
+                        val selected = selectedSetting == action.key
+                        when (action.key) {
+                            SwitchButtonAction.Vpn.key -> VpnSetting(
+                                title = stringResource(action.titleResId),
+                                summary = action.summaryResId?.let { stringResource(it) },
+                                iconResId = action.iconResId,
+                                selected = selected,
+                                enabled = enabled,
+                                vpns = vpn.vpns,
+                                selectedVpnKey = vpn.selectedKey,
+                                alwaysOnSetByUser = vpn.alwaysOnSetByUser,
+                                error = vpn.error.takeIf { switchState == SwitchState.ERROR },
+                                onRadioButtonClicked = { onSettingSelected(action) },
+                                onVpnSelected = onVpnSelected,
+                                onOpenVpnSettings = onOpenVpnSettings,
+                            )
+
+                            else -> ActionRow(
+                                action = action,
+                                selected = selected,
+                                enabled = enabled,
+                                onClick = { onSettingSelected(action) },
+                                soundProfileOptions = soundProfileOptions,
+                                onSoundUpSelected = onSoundUpSelected,
+                                onSoundDownSelected = onSoundDownSelected,
+                                selectedContent = if (action.key == SwitchButtonAction.LaunchApp.key) {
+                                    {
+                                        LaunchAppSetting(
+                                            appName = launchAppName,
+                                            mode = launchAppMode,
+                                            enabled = enabled,
+                                            onAppClick = onLaunchAppClick,
+                                            onModeSelected = onLaunchAppModeSelected,
+                                        )
+                                    }
+                                } else {
+                                    null
+                                },
+                            )
+                        }
+                    }
                 }
             }
-        }
     }
 }
 
 @Composable
-@Preview
-@Preview(uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)
-fun SwitchButtonSettings_Preview() {
-    SwitchButtonSettingsTheme {
-        val actions = SwitchButtonSettingsUtils.getAllSwitchActions(LocalContext.current).map {
-            SwitchActionSetting(
-                key = it.key,
-                titleResId = it.titleResId,
-                summaryResId = it.summaryResId,
+private fun ActionRow(
+    action: SwitchActionSetting,
+    selected: Boolean,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    soundProfileOptions: Pair<SoundProfile, SoundProfile>?,
+    onSoundUpSelected: (SoundProfile) -> Unit,
+    onSoundDownSelected: (SoundProfile) -> Unit,
+    selectedContent: (@Composable ColumnScope.() -> Unit)? = null,
+) {
+    val isSoundProfiles = action.key == SwitchButtonAction.SoundProfiles.key
+    val iconResId = action.iconResId
+
+    val summary = when {
+        isSoundProfiles && !selected && soundProfileOptions != null -> stringResource(
+            R.string.action_summary_sound_profiles,
+            stringResource(soundProfileOptions.second.titleResId),
+            stringResource(soundProfileOptions.first.titleResId),
+        )
+
+        else -> action.summaryResId?.let { stringResource(it) }
+    }
+
+    SettingsRadioRow(
+        title = stringResource(action.titleResId),
+        summary = summary,
+        selected = selected,
+        enabled = enabled,
+        onClick = onClick,
+        leading = {
+            if (iconResId != null) SettingsRowIcon(iconResId) else MomentsMark(enabled = enabled)
+        },
+        extraContent = if (selected && selectedContent != null) {
+            selectedContent
+        } else if (isSoundProfiles && selected) {
+            {
+                SoundProfileChoice(
+                    positionLabel = stringResource(R.string.switch_down),
+                    selected = soundProfileOptions?.second,
+                    enabled = enabled,
+                    onSelected = onSoundDownSelected,
+                )
+                SoundProfileChoice(
+                    positionLabel = stringResource(R.string.switch_up),
+                    selected = soundProfileOptions?.first,
+                    enabled = enabled,
+                    onSelected = onSoundUpSelected,
+                )
+            }
+        } else {
+            null
+        },
+    )
+}
+
+@Composable
+private fun LaunchAppSetting(
+    appName: String?,
+    mode: LaunchAppMode?,
+    enabled: Boolean,
+    onAppClick: () -> Unit,
+    onModeSelected: (LaunchAppMode) -> Unit,
+) {
+    AppSetting(
+        title = stringResource(R.string.pref_launch_app_setting_title),
+        summary = appName ?: stringResource(R.string.pref_launch_app_none_selected),
+        enabled = enabled,
+        onClick = onAppClick,
+    )
+    if (LaunchAppModes.size > 1) {
+        DropdownSetting(
+            title = stringResource(R.string.pref_launch_app_mode_title),
+            options = LaunchAppModes.map { stringResource(it.titleResId) },
+            selectedOption = LaunchAppModes.indexOf(mode).takeIf { it >= 0 },
+            enabled = enabled,
+            onOptionSelected = { onModeSelected(LaunchAppModes[it]) },
+        )
+    }
+}
+
+@Composable
+private fun SoundProfileChoice(
+    positionLabel: String,
+    selected: SoundProfile?,
+    enabled: Boolean,
+    onSelected: (SoundProfile) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            text = if (selected != null) {
+                stringResource(R.string.sound_profile_choice, positionLabel, stringResource(selected.titleResId))
+            } else {
+                positionLabel
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant.let { if (enabled) it else it.copy(alpha = 0.38f) },
+        )
+        ConnectedToggleGroup(
+            options = SoundProfileOrder.map {
+                ToggleOption(label = stringResource(it.titleResId), iconResId = it.iconResId)
+            },
+            selectedIndex = selected?.let { SoundProfileOrder.indexOf(it) },
+            onSelected = { onSelected(SoundProfileOrder[it]) },
+            enabled = enabled,
+            showLabels = false,
+        )
+    }
+}
+
+@Composable
+private fun MomentsMark(enabled: Boolean) {
+    val color = MaterialTheme.colorScheme.primary
+    Box(Modifier.size(24.dp)) {
+        Box(
+            Modifier
+                .offset(x = 9.dp, y = 2.dp)
+                .size(width = 6.dp, height = 20.dp)
+                .background(
+                    if (enabled) color else color.copy(alpha = 0.38f),
+                    RoundedCornerShape(3.dp),
+                ),
+        )
+    }
+}
+
+@Composable
+@Preview(heightDp = 1400)
+@Preview(heightDp = 1400, uiMode = Configuration.UI_MODE_NIGHT_YES)
+private fun SwitchButtonSettings_Preview() {
+    SwitchButtonSettingsTheme(dynamicColor = false) {
+        Box(Modifier.background(MaterialTheme.colorScheme.surfaceContainer)) {
+            val actions = SwitchButtonSettingsUtils.getAllSwitchActions(LocalContext.current).map {
+                SwitchActionSetting(
+                    key = it.key,
+                    titleResId = it.titleResId,
+                    summaryResId = it.summaryResId,
+                    iconResId = it.iconResId,
+                    category = it.category,
+                )
+            }
+            SwitchButtonSettingsScreen(
+                actions = actions,
+                selectedSetting = SwitchButtonAction.SoundProfiles.key,
+                switchState = SwitchState.UP,
+                switchOnLeftEdge = true,
+                onSettingSelected = {},
+                onSoundUpSelected = {},
+                onSoundDownSelected = {},
+                soundProfileOptions = SoundProfile.RING_AND_VIBRATE to SoundProfile.VIBRATE,
             )
         }
-        SwitchButtonSettingsScreen(
-            actions = actions,
-            selectedSetting = SwitchButtonAction.SoundProfiles.key,
-            enabled = true,
-            onSettingSelected = {},
-            onSoundUpSelected = {},
-            onSoundDownSelected = {}
-        )
     }
 }

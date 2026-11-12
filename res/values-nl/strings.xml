@@ -9,25 +9,15 @@
 
 <resources>
     <string name="pref_summary_switch_button">Stel de actie in voor de Switch</string>
-    <string name="pref_summary_digital_detox">Zet Fairphone Moments aan/uit</string>
     <string name="pref_title_do_not_disturb">Niet Storen</string>
-    <string name="pref_summary_do_not_disturb">Zet niet storen aan/uit</string>
     <string name="pref_title_flight_mode">Vliegtuigmodus</string>
-    <string name="pref_summary_flight_mode">Zet vliegtuigmodus aan/uit</string>
     <string name="pref_title_torch_light">Zaklamp</string>
-    <string name="pref_summary_torch_light">Zet zaklamp aan/uit</string>
     <string name="pref_title_dark_mode">Donker &amp; Licht Thema</string>
-    <string name="pref_summary_dark_mode">Switch tussen donker &amp; licht thema</string>
     <string name="pref_title_battery_saver_mode">Batterijbesparing</string>
-    <string name="pref_summary_battery_saver_mode">Zet batterijbesparing aan/uit</string>
-    <string name="disable_switch_to_change_setting_text">Schakel de switch uit voordat je de toegewezen actie aanpast</string>
 
     <string name="pref_title_sound_profiles">Geluidsprofielen</string>
-    <string name="pref_summary_sound_profiles">Schakelen tussen geluidsprofielen</string>
     <string name="pref_title_blue_light_filter">Blauwlichtfilter</string>
-    <string name="pref_summary_blue_light_filter">Zet blauwlichtfilter aan/uit</string>
     <string name="pref_title_nfc">NFC</string>
-    <string name="pref_summary_nfc">Zet NFC aan/uit</string>
     <string name="sound_profile_silent">Stil</string>
     <string name="sound_profile_vibrate">Trillen</string>
     <string name="sound_profile_loud">Geluid en trillen</string>
@@ -35,9 +25,7 @@
     <string name="switch_down">Omlaag</string>
 
     <string name="pref_title_work_profile">Werkprofiel</string>
-    <string name="pref_summary_work_profile">Schakelt het werkprofiel in/uit</string>
     <string name="pref_title_do_nothing">Niets doen</string>
-    <string name="pref_summary_do_nothing">Schakelt de Switch uit</string>
 
     <string name="pref_title_launch_app">App openen</string>
     <string name="pref_summary_launch_app">Opent een app met de Switch</string>

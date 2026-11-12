@@ -12,35 +12,17 @@
 
     <string name="pref_title_switch_button" translatable="false">Switch</string>
     <string name="pref_summary_switch_button">Adjust the action associated with the switch</string>
-
     <string name="pref_title_digital_detox" translatable="false">Moments</string>
-    <string name="pref_summary_digital_detox">Turns on/off Fairphone Moments.\nYou can adjust those settings in the app</string>
-
     <string name="pref_title_do_not_disturb">Do Not Disturb</string>
-    <string name="pref_summary_do_not_disturb">Turns on/off Do Not Disturb</string>
-
     <string name="pref_title_flight_mode">Airplane mode</string>
-    <string name="pref_summary_flight_mode">Turns on/off flight Mode</string>
-
     <string name="pref_title_torch_light">Flashlight</string>
-    <string name="pref_summary_torch_light">Turns on/off the torch</string>
-
     <string name="pref_title_dark_mode">Dark theme</string>
-    <string name="pref_summary_dark_mode">Switch between Dark &amp; Light mode</string>
-
     <string name="pref_title_battery_saver_mode">Battery Saver</string>
-    <string name="pref_summary_battery_saver_mode">Turns on/off battery saver</string>
-
     <string name="pref_title_work_profile">Pause work apps</string>
-    <string name="pref_summary_work_profile">Enables/disables the work profile</string>
     <string name="pref_title_do_nothing">Nothing</string>
-    <string name="pref_summary_do_nothing">Deactivates the Switch</string>
     <string name="pref_title_sound_profiles">Sound profiles</string>
-    <string name="pref_summary_sound_profiles">Switch between sound profiles</string>
     <string name="pref_title_blue_light_filter">Night Light</string>
-    <string name="pref_summary_blue_light_filter">Turns on/off blue light filter</string>
     <string name="pref_title_nfc">NFC</string>
-    <string name="pref_summary_nfc">Turns on/off NFC</string>
     <string name="pref_title_vpn">VPN</string>
     <string name="pref_summary_vpn">Turns your VPN on/off</string>
 
@@ -50,12 +32,30 @@
 
     <string name="switch_up">Switch Up</string>
     <string name="switch_down">Switch Down</string>
+    <!-- Caption above the sound profile options. %1$s: switch position ("Switch Down"), %2$s: profile ("Vibrate") -->
+    <string name="sound_profile_choice" translatable="false">%1$s: %2$s</string>
+
+    <string name="action_summary_moments">Starts your Moment; choose it in the Moments app</string>
+    <string name="action_summary_do_not_disturb">Only people and apps you allow</string>
+    <string name="action_summary_nothing">The switch does nothing</string>
+    <!-- Summary of the sound profiles row when it is not selected. %1$s: profile when the switch is down, %2$s: when it is up. -->
+    <string name="action_summary_sound_profiles">Down: %1$s · Up: %2$s</string>
 
     <string name="section_fairphone" translatable="false">Fairphone</string>
     <string name="section_quiet">Quiet</string>
     <string name="section_screen_and_power">Screen and power</string>
 
-    <string name="disable_switch_to_change_setting_text">Disable switch before adjusting action assigned to it</string>
+    <string name="switch_card_edge_left">The Switch, on the left edge</string>
+    <string name="switch_card_edge_right">The Switch, on the right edge</string>
+    <!-- %1$s: the chosen action, for example "Flashlight" -->
+    <string name="switch_card_flip_down">Flip it down: %1$s</string>
+    <string name="switch_card_flip_up_to_stop">Flip it back up to stop</string>
+    <string name="switch_card_flip_down_nothing">Flip it down: nothing happens</string>
+    <string name="switch_card_choose_below">Choose what it does below</string>
+
+    <string name="switch_locked_notice">Flip the Switch up to change what it does</string>
+
+    <string name="navigate_up">Navigate up</string>
 
     <string-array name="switch_pref_entries">
         <item>@string/pref_title_digital_detox</item>

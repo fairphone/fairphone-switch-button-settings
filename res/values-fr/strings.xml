@@ -9,25 +9,15 @@
 
 <resources>
     <string name="pref_summary_switch_button">Régler l\'action associée au switch</string>
-    <string name="pref_summary_digital_detox">Activer/désactiver Fairphone Moments</string>
     <string name="pref_title_do_not_disturb">Ne pas déranger</string>
-    <string name="pref_summary_do_not_disturb">Activer/désactiver Ne pas déranger</string>
     <string name="pref_title_flight_mode">Mode avion</string>
-    <string name="pref_summary_flight_mode">Activer/désactiver le mode avion</string>
     <string name="pref_title_torch_light">Lampe torche</string>
-    <string name="pref_summary_torch_light">Activer/désactiver la lampe torche</string>
     <string name="pref_title_dark_mode">Modes Sombre et Clair</string>
-    <string name="pref_summary_dark_mode">Basculer entre les modes Sombre et Clair</string>
     <string name="pref_title_battery_saver_mode">Économiseur de batterie</string>
-    <string name="pref_summary_battery_saver_mode">Activer/désactiver l\'économiseur de batterie</string>
-    <string name="disable_switch_to_change_setting_text">Pour sélectionner une autre action, désactiver le switch</string>
 
     <string name="pref_title_sound_profiles">Profils sonores</string>
-    <string name="pref_summary_sound_profiles">Basculer entre les profils sonores</string>
     <string name="pref_title_blue_light_filter">Filtre de lumière bleue</string>
-    <string name="pref_summary_blue_light_filter">Active/désactive le filtre de lumière bleue</string>
     <string name="pref_title_nfc">NFC</string>
-    <string name="pref_summary_nfc">Active/désactive le NFC</string>
     <string name="sound_profile_silent">Silencieux</string>
     <string name="sound_profile_vibrate">Vibreur</string>
     <string name="sound_profile_loud">Son et vibration</string>
@@ -35,9 +25,7 @@
     <string name="switch_down">Bas</string>
 
     <string name="pref_title_work_profile">Profil professionnel</string>
-    <string name="pref_summary_work_profile">Active/désactive le profil professionnel</string>
     <string name="pref_title_do_nothing">Ne rien faire</string>
-    <string name="pref_summary_do_nothing">Désactive le Switch</string>
 
     <string name="pref_title_launch_app">Ouvrir une application</string>
     <string name="pref_summary_launch_app">Ouvre une application avec le Switch</string>
