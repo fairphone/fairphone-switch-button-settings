@@ -48,3 +48,23 @@ path = [
 precedence = "override"
 SPDX-FileCopyrightText = "2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)"
 SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = [
+    "res/drawable/ic_airplanemode_active.xml",
+    "res/drawable/ic_arrow_back.xml",
+    "res/drawable/ic_battery_saver.xml",
+    "res/drawable/ic_block.xml",
+    "res/drawable/ic_dark_mode.xml",
+    "res/drawable/ic_do_not_disturb_on.xml",
+    "res/drawable/ic_flashlight_on.xml",
+    "res/drawable/ic_nfc.xml",
+    "res/drawable/ic_nightlight.xml",
+    "res/drawable/ic_notifications_off.xml",
+    "res/drawable/ic_ring_volume.xml",
+    "res/drawable/ic_vibration.xml",
+    "res/drawable/ic_work.xml",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Google LLC (Material Symbols)"
+SPDX-License-Identifier = "Apache-2.0"
