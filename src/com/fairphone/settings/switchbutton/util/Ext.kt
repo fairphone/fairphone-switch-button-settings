@@ -95,24 +95,42 @@ fun Context.isUserSetupComplete(): Boolean {
 /** Blocking: call from a background thread. */
 fun Context.getLaunchableApps(): List<AppInfo> {
     val density = resources.displayMetrics.densityDpi
-    return launcherApps().getActivityList(null, Process.myUserHandle())
-        .sortedBy { it.label.toString().lowercase() }
-        .map { activityInfo ->
-            AppInfo(
-                name = activityInfo.label.toString(),
-                componentName = activityInfo.componentName,
-                icon = activityInfo.getIcon(density).toImageBitmap(),
-            )
+    val userManager = userManager()
+    return userManager.userProfiles
+        .filter { user -> user == Process.myUserHandle() || isWorkProfile(user) }
+        .flatMap { user ->
+            val userSerial = userManager.getSerialNumberForUser(user)
+            val isWorkApp = user != Process.myUserHandle()
+            launcherApps().getActivityList(null, user).map { activityInfo ->
+                AppInfo(
+                    name = activityInfo.label.toString(),
+                    componentName = activityInfo.componentName,
+                    icon = activityInfo.getIcon(density).toImageBitmap(),
+                    userSerial = userSerial,
+                    isWorkApp = isWorkApp,
+                )
+            }
         }
+        .sortedWith(compareBy({ it.name.lowercase() }, { it.isWorkApp }))
 }
 
-fun Context.getAppName(component: String): String? {
-    val componentName = ComponentName.unflattenFromString(component) ?: return null
-    return try {
-        packageManager.getActivityInfo(componentName, 0).loadLabel(packageManager).toString()
-    } catch (e: PackageManager.NameNotFoundException) {
-        null
+fun Context.isWorkProfile(user: UserHandle): Boolean =
+    launcherApps().getLauncherUserInfo(user)?.userType == UserManager.USER_TYPE_PROFILE_MANAGED
+
+/** @return the current user if [userSerial] is null, or null if that user no longer exists. */
+fun Context.getUserForSerial(userSerial: Long?): UserHandle? {
+    if (userSerial == null) {
+        return Process.myUserHandle()
     }
+    return userManager().getUserForSerialNumber(userSerial)
+}
+
+fun Context.getAppName(component: String, userSerial: Long?): String? {
+    val componentName = ComponentName.unflattenFromString(component) ?: return null
+    val user = getUserForSerial(userSerial) ?: return null
+    val activityInfo = launcherApps().resolveActivity(Intent().setComponent(componentName), user)
+        ?: return null
+    return packageManager.getUserBadgedLabel(activityInfo.label, user).toString()
 }
 
 private fun Drawable.toImageBitmap(): ImageBitmap {

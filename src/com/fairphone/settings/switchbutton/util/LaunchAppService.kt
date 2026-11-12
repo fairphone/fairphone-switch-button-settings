@@ -13,10 +13,11 @@ import android.app.ActivityTaskManager
 import android.app.TaskStackListener
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.os.IPowerManager
-import android.os.Process
 import android.os.ServiceManager
 import android.os.SystemClock
+import android.os.UserHandle
 import android.util.Log
 import android.view.WindowManagerGlobal
 import com.android.internal.policy.IKeyguardDismissCallback
@@ -47,31 +48,40 @@ class LaunchAppService {
         val appPrefs = AppPrefs(context)
         val component = appPrefs.getLaunchAppComponent()?.let(ComponentName::unflattenFromString)
             ?: return Result.failure(Exception("No app to launch selected"))
+        val user = context.getUserForSerial(appPrefs.getLaunchAppUserSerial())
+            ?: return Result.failure(Exception("User of app to launch not found"))
+        if (context.userManager().isQuietModeEnabled(user)) {
+            return Result.failure(Exception("Work profile of app to launch is paused"))
+        }
+        if (context.launcherApps().resolveActivity(Intent().setComponent(component), user) == null) {
+            return Result.failure(Exception("App to launch is not installed"))
+        }
 
         if (!dismissKeyguardAsync(context)) {
             return Result.failure(Exception("Device was not unlocked"))
         }
 
         if (!kiosk) {
-            startMainActivity(context, component)
+            startMainActivity(context, component, user)
             return Result.success(Unit)
         }
 
-        val taskId = startMainActivityAndGetTaskId(context, component)
+        val taskId = startMainActivityAndGetTaskId(context, component, user)
             ?: return Result.failure(Exception("Could not find task of $component"))
         Log.d(Constants.LOG_TAG, "Pinning task $taskId")
         ActivityTaskManager.getService().startSystemLockTaskMode(taskId)
         return Result.success(Unit)
     }
 
-    private fun startMainActivity(context: Context, component: ComponentName) {
-        Log.d(Constants.LOG_TAG, "Launching $component")
-        context.launcherApps().startMainActivity(component, Process.myUserHandle(), null, null)
+    private fun startMainActivity(context: Context, component: ComponentName, user: UserHandle) {
+        Log.d(Constants.LOG_TAG, "Launching $component for $user")
+        context.launcherApps().startMainActivity(component, user, null, null)
     }
 
     private suspend fun startMainActivityAndGetTaskId(
         context: Context,
         component: ComponentName,
+        user: UserHandle,
     ): Int? {
         val activityTaskManager = ActivityTaskManager.getService()
         var listener: TaskStackListener? = null
@@ -96,7 +106,7 @@ class LaunchAppService {
                         }
                     }
                     activityTaskManager.registerTaskStackListener(listener)
-                    startMainActivity(context, component)
+                    startMainActivity(context, component, user)
                 }
             }
         } finally {

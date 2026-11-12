@@ -14,6 +14,7 @@ import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.fairphone.settings.switchbutton.data.model.LaunchAppMode
@@ -43,6 +44,7 @@ class AppPrefs(context: Context) {
         private val DEFAULT_SOUND_PROFILE_UP = SoundProfile.RING_AND_VIBRATE
         private val DEFAULT_SOUND_PROFILE_DOWN = SoundProfile.VIBRATE
         private val KEY_LAUNCH_APP_COMPONENT = stringPreferencesKey("launch_app_component")
+        private val KEY_LAUNCH_APP_USER_SERIAL = longPreferencesKey("launch_app_user_serial")
         private val KEY_LAUNCH_APP_MODE = stringPreferencesKey("launch_app_mode")
         private val DEFAULT_LAUNCH_APP_MODE = LaunchAppMode.EVERY_MOVEMENT
     }
@@ -109,9 +111,18 @@ class AppPrefs(context: Context) {
         return dataStore.data.map { prefs -> prefs[KEY_LAUNCH_APP_COMPONENT] }
     }
 
-    suspend fun saveLaunchApp(component: String) {
+    suspend fun getLaunchAppUserSerial(): Long? {
+        return getLaunchAppUserSerialFlow().first()
+    }
+
+    fun getLaunchAppUserSerialFlow(): Flow<Long?> {
+        return dataStore.data.map { prefs -> prefs[KEY_LAUNCH_APP_USER_SERIAL] }
+    }
+
+    suspend fun saveLaunchApp(component: String, userSerial: Long) {
         dataStore.edit { prefs ->
             prefs[KEY_LAUNCH_APP_COMPONENT] = component
+            prefs[KEY_LAUNCH_APP_USER_SERIAL] = userSerial
         }
     }
 

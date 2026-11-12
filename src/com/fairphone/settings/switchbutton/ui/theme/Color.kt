@@ -38,3 +38,4 @@ val onSurfaceDark = Color(0xFFFFFFFF)
 val onSurfaceVariantDark = Color(0xFF3B3B3B)
 
 val Color_Text_Disabled = Color(0xFF363636)
+val Color_Google_Work_Profile = Color(0xFF4285F4)

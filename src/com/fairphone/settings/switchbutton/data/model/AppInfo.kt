@@ -17,6 +17,8 @@ data class AppInfo(
     val name: String,
     val componentName: ComponentName,
     val icon: ImageBitmap,
+    val userSerial: Long,
+    val isWorkApp: Boolean,
 ) {
-    val id: String = componentName.flattenToString()
+    val id: String = "${componentName.flattenToString()}#$userSerial"
 }

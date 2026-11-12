@@ -12,6 +12,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -22,6 +23,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import com.fairphone.settings.switchbutton.data.model.AppInfo
+import com.fairphone.settings.switchbutton.ui.component.appselector.WorkAppBadge
 
 @Composable
 fun AppInfoIcon(appInfo: AppInfo, modifier: Modifier = Modifier) {
@@ -35,6 +37,10 @@ fun AppInfoIcon(appInfo: AppInfo, modifier: Modifier = Modifier) {
             contentScale = ContentScale.Fit,
             modifier = Modifier.iconBadge()
         )
+
+        if (appInfo.isWorkApp) {
+            WorkAppBadge(Modifier.size(16.dp))
+        }
     }
 }
 

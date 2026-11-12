@@ -24,6 +24,8 @@ import com.fairphone.settings.switchbutton.data.prefs.AppPrefs
 import com.fairphone.settings.switchbutton.util.SwitchButtonSettingsUtils
 import com.fairphone.settings.switchbutton.util.getAppName
 import com.fairphone.settings.switchbutton.util.getLaunchableApps
+import com.fairphone.settings.switchbutton.util.getUserForSerial
+import com.fairphone.settings.switchbutton.util.userManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted.Companion.WhileSubscribed
@@ -57,10 +59,15 @@ class SwitchButtonSettingsViewModel(
         Pair(up, down)
     }
 
+    private val launchAppName = combine(
+        appPrefs.getLaunchAppComponentFlow(),
+        appPrefs.getLaunchAppUserSerialFlow(),
+    ) { component, userSerial ->
+        component?.let { context.getAppName(it, userSerial) }
+    }.flowOn(Dispatchers.IO)
+
     private val launchAppOptions = combine(
-        appPrefs.getLaunchAppComponentFlow()
-            .map { component -> component?.let(context::getAppName) }
-            .flowOn(Dispatchers.IO),
+        launchAppName,
         appPrefs.getLaunchAppModeFlow(),
     ) { appName, mode ->
         Pair(appName, mode)
@@ -175,10 +182,14 @@ class SwitchButtonSettingsViewModel(
 
         val apps = withContext(Dispatchers.IO) { context.getLaunchableApps() }
         val savedComponent = appPrefs.getLaunchAppComponent()
+        val savedUser = context.getUserForSerial(appPrefs.getLaunchAppUserSerial())
+        val savedUserSerial = savedUser?.let { context.userManager().getSerialNumberForUser(it) }
         _appSelectorState.update { state ->
             state?.copy(
                 apps = apps,
-                selectedApp = apps.find { it.id == savedComponent },
+                selectedApp = apps.find {
+                    it.componentName.flattenToString() == savedComponent && it.userSerial == savedUserSerial
+                },
             )
         }
     }
@@ -209,7 +220,7 @@ class SwitchButtonSettingsViewModel(
 
     private suspend fun confirmAppSelection() {
         val selectedApp = _appSelectorState.value?.selectedApp ?: return
-        appPrefs.saveLaunchApp(selectedApp.id)
+        appPrefs.saveLaunchApp(selectedApp.componentName.flattenToString(), selectedApp.userSerial)
         _appSelectorState.value = null
     }
 
