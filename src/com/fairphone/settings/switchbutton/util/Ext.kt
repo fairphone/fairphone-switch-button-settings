@@ -8,12 +8,15 @@
 
 package com.fairphone.settings.switchbutton.util
 
+import android.app.ActivityManager
+import android.app.KeyguardManager
 import android.app.NotificationManager
 import android.app.UiModeManager
 import android.app.role.RoleManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
 import android.hardware.camera2.CameraManager
 import android.media.AudioManager
@@ -39,6 +42,9 @@ fun Context.connectivityManager() =
 
 fun Context.roleManager() = getSystemService(Context.ROLE_SERVICE) as RoleManager
 fun Context.audioManager() = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+fun Context.activityManager() = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+fun Context.keyguardManager() = getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
+fun Context.launcherApps() = getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
 
 fun Context.isFairphoneMomentsAvailable(): Boolean =
     isPackageAvailable(Constants.FAIRPHONE_MOMENTS_PACKAGE_NAME)

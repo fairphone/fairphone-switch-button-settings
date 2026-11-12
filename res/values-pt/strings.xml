@@ -36,4 +36,10 @@
     <string name="pref_summary_work_profile">Ativa/desativa o perfil de trabalho</string>
     <string name="pref_title_do_nothing">Não fazer nada</string>
     <string name="pref_summary_do_nothing">Desativa o Switch</string>
+
+    <string name="pref_title_launch_app">Abrir aplicativo</string>
+    <string name="pref_summary_launch_app">Abre um aplicativo com o Switch</string>
+    <string name="launch_app_mode_every_movement">A cada movimento</string>
+    <string name="launch_app_mode_on_only">Apenas ao ativar</string>
+    <string name="launch_app_mode_kiosk">Modo quiosque</string>
 </resources>

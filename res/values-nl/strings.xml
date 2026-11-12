@@ -36,4 +36,10 @@
     <string name="pref_summary_work_profile">Schakelt het werkprofiel in/uit</string>
     <string name="pref_title_do_nothing">Niets doen</string>
     <string name="pref_summary_do_nothing">Schakelt de Switch uit</string>
+
+    <string name="pref_title_launch_app">App openen</string>
+    <string name="pref_summary_launch_app">Opent een app met de Switch</string>
+    <string name="launch_app_mode_every_movement">Bij elke beweging</string>
+    <string name="launch_app_mode_on_only">Alleen bij aanzetten</string>
+    <string name="launch_app_mode_kiosk">Kioskmodus</string>
 </resources>

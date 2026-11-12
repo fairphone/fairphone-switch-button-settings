@@ -67,4 +67,10 @@
         <item>battery_saver_mode</item>
     </string-array>
 
+
+    <string name="pref_title_launch_app">Launch app</string>
+    <string name="pref_summary_launch_app">Opens an app with the Switch</string>
+    <string name="launch_app_mode_every_movement">Every movement</string>
+    <string name="launch_app_mode_on_only">Only when switched on</string>
+    <string name="launch_app_mode_kiosk">Kiosk mode</string>
 </resources>

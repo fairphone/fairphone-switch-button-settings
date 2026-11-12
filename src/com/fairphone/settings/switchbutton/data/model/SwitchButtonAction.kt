@@ -15,6 +15,7 @@ import com.fairphone.settings.switchbutton.action.DarkModeModeSwitchActionHandle
 import com.fairphone.settings.switchbutton.action.DoNotDisturbSwitchActionHandler
 import com.fairphone.settings.switchbutton.action.FairphoneMomentsSwitchActionHandler
 import com.fairphone.settings.switchbutton.action.FlightModeSwitchActionHandler
+import com.fairphone.settings.switchbutton.action.LaunchAppSwitchActionHandler
 import com.fairphone.settings.switchbutton.action.PowerSaverModeSwitchActionHandler
 import com.fairphone.settings.switchbutton.action.SoundProfilesSwitchActionHandler
 import com.fairphone.settings.switchbutton.action.SwitchActionHandler
@@ -32,6 +33,7 @@ const val KEY_SWITCH_SETTING_FAIRPHONE_MOMENTS = "setting_switch_fairphone_momen
 const val KEY_SWITCH_SETTING_WORK_PROFILE = "setting_switch_work_profile"
 const val KEY_SWITCH_SETTING_SOUND_PROFILES = "setting_switch_sound_profiles"
 const val KEY_SWITCH_SETTING_BLUE_LIGHT_FILTER = "setting_switch_blue_light_filter"
+const val KEY_SWITCH_SETTING_LAUNCH_APP = "setting_switch_launch_app"
 
 enum class SwitchButtonAction(
     val key: String,
@@ -121,7 +123,16 @@ enum class SwitchButtonAction(
         summaryResId = R.string.pref_summary_blue_light_filter,
         settingValue = 10,
         actionHandler = BlueLightFilterSwitchActionHandler,
-    );
+    ),
+
+    LaunchApp(
+        key = KEY_SWITCH_SETTING_LAUNCH_APP,
+        titleResId = R.string.pref_title_launch_app,
+        summaryResId = R.string.pref_summary_launch_app,
+        settingValue = 11,
+        actionHandler = LaunchAppSwitchActionHandler,
+    ),
+    ;
 
     companion object {
         fun fromSettingValue(value: Int): SwitchButtonAction? = when (value) {
@@ -135,6 +146,7 @@ enum class SwitchButtonAction(
             8 -> DoNothing
             9 -> SoundProfiles
             10 -> BlueLightFilter
+            11 -> LaunchApp
             else -> null
         }
     }
@@ -149,6 +161,7 @@ val SwitchButtonActions: List<SwitchButtonAction> = listOf(
     SwitchButtonAction.WorkProfile,
     SwitchButtonAction.SoundProfiles,
     SwitchButtonAction.BlueLightFilter,
+    SwitchButtonAction.LaunchApp,
     SwitchButtonAction.DoNothing,
 )
 
@@ -162,5 +175,6 @@ val SwitchButtonActionsFairphoneSprings: List<SwitchButtonAction> = listOf(
     SwitchButtonAction.WorkProfile,
     SwitchButtonAction.SoundProfiles,
     SwitchButtonAction.BlueLightFilter,
+    SwitchButtonAction.LaunchApp,
     SwitchButtonAction.DoNothing,
 )

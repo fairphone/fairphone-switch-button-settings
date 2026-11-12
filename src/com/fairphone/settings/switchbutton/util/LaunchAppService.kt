@@ -1,0 +1,148 @@
+/*
+ * Copyright (C) 2026 FairPhone B.V.
+ *
+ * SPDX-FileCopyrightText: 2026. FairPhone B.V.
+ *
+ * SPDX-License-Identifier: EUPL-1.2
+ */
+
+package com.fairphone.settings.switchbutton.util
+
+import android.app.ActivityManager
+import android.app.ActivityTaskManager
+import android.app.TaskStackListener
+import android.content.ComponentName
+import android.content.Context
+import android.os.IPowerManager
+import android.os.Process
+import android.os.ServiceManager
+import android.os.SystemClock
+import android.util.Log
+import android.view.WindowManagerGlobal
+import com.android.internal.policy.IKeyguardDismissCallback
+import com.fairphone.settings.switchbutton.data.prefs.AppPrefs
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.coroutines.resume
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeoutOrNull
+
+class LaunchAppService {
+
+    companion object {
+        private const val UNLOCK_TIMEOUT_MS = 60_000L
+        private const val TASK_ID_TIMEOUT_MS = 5_000L
+
+        // PowerManager.WAKE_REASON_APPLICATION, hidden in the public SDK.
+        private const val WAKE_REASON_APPLICATION = 2
+    }
+
+    fun stopKiosk(): Result<Unit> {
+        Log.d(Constants.LOG_TAG, "Stopping kiosk")
+        ActivityTaskManager.getService().stopSystemLockTaskMode()
+        return Result.success(Unit)
+    }
+
+    suspend fun launchApp(context: Context, kiosk: Boolean): Result<Unit> {
+        val appPrefs = AppPrefs(context)
+        val component = appPrefs.getLaunchAppComponent()?.let(ComponentName::unflattenFromString)
+            ?: return Result.failure(Exception("No app to launch selected"))
+
+        if (!dismissKeyguardAsync(context)) {
+            return Result.failure(Exception("Device was not unlocked"))
+        }
+
+        if (!kiosk) {
+            startMainActivity(context, component)
+            return Result.success(Unit)
+        }
+
+        val taskId = startMainActivityAndGetTaskId(context, component)
+            ?: return Result.failure(Exception("Could not find task of $component"))
+        Log.d(Constants.LOG_TAG, "Pinning task $taskId")
+        ActivityTaskManager.getService().startSystemLockTaskMode(taskId)
+        return Result.success(Unit)
+    }
+
+    private fun startMainActivity(context: Context, component: ComponentName) {
+        Log.d(Constants.LOG_TAG, "Launching $component")
+        context.launcherApps().startMainActivity(component, Process.myUserHandle(), null, null)
+    }
+
+    private suspend fun startMainActivityAndGetTaskId(
+        context: Context,
+        component: ComponentName,
+    ): Int? {
+        val activityTaskManager = ActivityTaskManager.getService()
+        var listener: TaskStackListener? = null
+        try {
+            return withTimeoutOrNull(TASK_ID_TIMEOUT_MS.milliseconds) {
+                suspendCancellableCoroutine { continuation ->
+                    val resumed = AtomicBoolean(false)
+                    fun onTaskFound(taskId: Int) {
+                        if (resumed.compareAndSet(false, true)) continuation.resume(taskId)
+                    }
+                    listener = object : TaskStackListener() {
+                        override fun onTaskCreated(taskId: Int, componentName: ComponentName?) {
+                            if (componentName?.packageName == component.packageName) {
+                                onTaskFound(taskId)
+                            }
+                        }
+
+                        override fun onTaskMovedToFront(taskInfo: ActivityManager.RunningTaskInfo) {
+                            if (taskInfo.baseActivity?.packageName == component.packageName) {
+                                onTaskFound(taskInfo.taskId)
+                            }
+                        }
+                    }
+                    activityTaskManager.registerTaskStackListener(listener)
+                    startMainActivity(context, component)
+                }
+            }
+        } finally {
+            listener?.let { activityTaskManager.unregisterTaskStackListener(it) }
+        }
+    }
+
+    private suspend fun dismissKeyguardAsync(context: Context): Boolean {
+        if (!context.keyguardManager().isKeyguardLocked) {
+            return true
+        }
+        wakeUpIfNeeded()
+
+        return withTimeoutOrNull(UNLOCK_TIMEOUT_MS.milliseconds) {
+            suspendCancellableCoroutine { continuation ->
+                val resumed = AtomicBoolean(false)
+                fun onResult(unlocked: Boolean) {
+                    Log.d(Constants.LOG_TAG, "Keyguard dismissed: $unlocked")
+                    if (resumed.compareAndSet(false, true)) continuation.resume(unlocked)
+                }
+                val callback = object : IKeyguardDismissCallback.Stub() {
+                    override fun onDismissSucceeded() = onResult(true)
+                    override fun onDismissCancelled() = onResult(false)
+                    override fun onDismissError() = onResult(false)
+                }
+                try {
+                    WindowManagerGlobal.getWindowManagerService()!!.dismissKeyguard(callback, null)
+                } catch (e: Exception) {
+                    Log.e(Constants.LOG_TAG, "Error dismissing keyguard", e)
+                    onResult(false)
+                }
+            }
+        } ?: false
+    }
+
+    private fun wakeUpIfNeeded() {
+        val powerManager = IPowerManager.Stub.asInterface(
+            ServiceManager.getService(Context.POWER_SERVICE)
+        )
+        if (!powerManager.isInteractive) {
+            powerManager.wakeUp(
+                SystemClock.uptimeMillis(),
+                WAKE_REASON_APPLICATION,
+                Constants.LOG_TAG,
+                null,
+            )
+        }
+    }
+}

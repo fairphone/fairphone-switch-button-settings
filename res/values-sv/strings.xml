@@ -36,4 +36,10 @@
     <string name="pref_summary_work_profile">Aktiverar/inaktiverar arbetsprofilen</string>
     <string name="pref_title_do_nothing">Gör ingenting</string>
     <string name="pref_summary_do_nothing">Inaktiverar Switch</string>
+
+    <string name="pref_title_launch_app">Öppna app</string>
+    <string name="pref_summary_launch_app">Öppnar en app med Switch</string>
+    <string name="launch_app_mode_every_movement">Vid varje rörelse</string>
+    <string name="launch_app_mode_on_only">Endast vid påslagning</string>
+    <string name="launch_app_mode_kiosk">Kioskläge</string>
 </resources>

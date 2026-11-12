@@ -36,4 +36,10 @@
     <string name="pref_summary_work_profile">Aktiverer/deaktiverer arbeidsprofilen</string>
     <string name="pref_title_do_nothing">Gjør ingenting</string>
     <string name="pref_summary_do_nothing">Deaktiverer Switch</string>
+
+    <string name="pref_title_launch_app">Åpne app</string>
+    <string name="pref_summary_launch_app">Åpner en app med Switch</string>
+    <string name="launch_app_mode_every_movement">Ved hver bevegelse</string>
+    <string name="launch_app_mode_on_only">Bare ved påslåing</string>
+    <string name="launch_app_mode_kiosk">Kioskmodus</string>
 </resources>

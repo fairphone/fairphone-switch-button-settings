@@ -16,6 +16,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.fairphone.settings.switchbutton.data.model.LaunchAppMode
 import com.fairphone.settings.switchbutton.data.model.SoundProfile
 import com.fairphone.settings.switchbutton.data.model.SwitchState
 import com.fairphone.settings.switchbutton.util.Constants
@@ -41,6 +42,9 @@ class AppPrefs(context: Context) {
         private val KEY_SOUND_PROFILE_DOWN = stringPreferencesKey("sound_profile_down")
         private val DEFAULT_SOUND_PROFILE_UP = SoundProfile.RING_AND_VIBRATE
         private val DEFAULT_SOUND_PROFILE_DOWN = SoundProfile.VIBRATE
+        private val KEY_LAUNCH_APP_COMPONENT = stringPreferencesKey("launch_app_component")
+        private val KEY_LAUNCH_APP_MODE = stringPreferencesKey("launch_app_mode")
+        private val DEFAULT_LAUNCH_APP_MODE = LaunchAppMode.EVERY_MOVEMENT
     }
 
     fun getLastKnownSwitchStateFlow(): Flow<SwitchState> {
@@ -94,6 +98,32 @@ class AppPrefs(context: Context) {
     suspend fun setSoundProfileDown(profile: SoundProfile) {
         dataStore.edit { prefs ->
             prefs[KEY_SOUND_PROFILE_DOWN] = profile.name
+        }
+    }
+
+    suspend fun getLaunchAppComponent(): String? {
+        return getLaunchAppComponentFlow().first()
+    }
+
+    fun getLaunchAppComponentFlow(): Flow<String?> {
+        return dataStore.data.map { prefs -> prefs[KEY_LAUNCH_APP_COMPONENT] }
+    }
+
+    suspend fun saveLaunchApp(component: String) {
+        dataStore.edit { prefs ->
+            prefs[KEY_LAUNCH_APP_COMPONENT] = component
+        }
+    }
+
+    fun getLaunchAppModeFlow(): Flow<LaunchAppMode> {
+        return dataStore.data.map { prefs ->
+            safeEnumValueOf(prefs[KEY_LAUNCH_APP_MODE], DEFAULT_LAUNCH_APP_MODE)
+        }
+    }
+
+    suspend fun setLaunchAppMode(mode: LaunchAppMode) {
+        dataStore.edit { prefs ->
+            prefs[KEY_LAUNCH_APP_MODE] = mode.name
         }
     }
 }
