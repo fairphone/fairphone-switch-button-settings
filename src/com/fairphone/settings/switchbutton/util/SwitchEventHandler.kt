@@ -16,8 +16,10 @@ import com.fairphone.settings.switchbutton.data.model.SwitchState
 import com.fairphone.settings.switchbutton.data.prefs.AppPrefs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -33,6 +35,9 @@ object SwitchEventHandler {
     // Handler for robust debouncing approach
     private val debounceHandler = Handler(Looper.getMainLooper())
     private var debounceRunnable: Runnable? = null
+
+    /** The action that is still running, e.g. waiting for the user to unlock. Main thread only. */
+    private var runningJob: Job? = null
 
     /**
      * Entry point for handling a switch event. It debounces the event before processing.
@@ -84,7 +89,12 @@ object SwitchEventHandler {
         val handler = switchButtonAction.actionHandler
         val jobScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
-        jobScope.launch {
+        runningJob?.takeIf { it.isActive }?.let {
+            Log.d(TAG, "Cancelling the action of the previous switch event.")
+            it.cancel()
+        }
+
+        runningJob = jobScope.launch {
             val lastKnownSwitchState = appPrefs.getLastKnownSwitchStateFlow().first()
             if (lastKnownSwitchState == state) {
                 Log.d(TAG, "Ignoring switch event with same state: $state")
@@ -102,6 +112,7 @@ object SwitchEventHandler {
 
             try {
                 val result = handler.onSwitchButtonStateChanged(context, state)
+                ensureActive()
                 if (result.isFailure) {
                     // Save error state
                     appPrefs.setLastKnownSwitchState(SwitchState.ERROR)

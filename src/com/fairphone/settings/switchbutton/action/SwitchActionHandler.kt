@@ -11,6 +11,7 @@ package com.fairphone.settings.switchbutton.action
 import android.content.Context
 import android.util.Log
 import com.fairphone.settings.switchbutton.data.model.SwitchState
+import kotlinx.coroutines.CancellationException
 
 abstract class SwitchActionHandler {
     suspend fun onSwitchButtonStateChanged(context: Context, state: SwitchState): Result<Unit> {
@@ -20,6 +21,8 @@ abstract class SwitchActionHandler {
                 SwitchState.DOWN -> onSwitchStateDown(context)
                 else -> Result.success(Unit) // ignore
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(javaClass.simpleName, "Error handling switch state changed", e)
             Result.failure(e)
