@@ -24,6 +24,8 @@ import android.graphics.drawable.Drawable
 import android.hardware.camera2.CameraManager
 import android.media.AudioManager
 import android.net.ConnectivityManager
+import android.os.Handler
+import android.os.Looper
 import android.os.PowerManager
 import android.os.Process
 import android.os.UserHandle
@@ -33,6 +35,10 @@ import android.util.Log
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import com.fairphone.settings.switchbutton.data.model.AppInfo
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.onStart
 
 fun Context.cameraManager() = getSystemService(Context.CAMERA_SERVICE) as CameraManager
 
@@ -132,6 +138,42 @@ fun Context.getAppName(component: String, userSerial: Long?): String? {
         ?: return null
     return packageManager.getUserBadgedLabel(activityInfo.label, user).toString()
 }
+
+/** Emits once on collection and again whenever a launchable app is added, removed or changed. */
+fun Context.launcherAppsChanges(): Flow<Unit> = callbackFlow {
+    val callback = object : LauncherApps.Callback() {
+        override fun onPackageRemoved(packageName: String, user: UserHandle) {
+            trySend(Unit)
+        }
+
+        override fun onPackageAdded(packageName: String, user: UserHandle) {
+            trySend(Unit)
+        }
+
+        override fun onPackageChanged(packageName: String, user: UserHandle) {
+            trySend(Unit)
+        }
+
+        override fun onPackagesAvailable(
+            packageNames: Array<out String>,
+            user: UserHandle,
+            replacing: Boolean,
+        ) {
+            trySend(Unit)
+        }
+
+        override fun onPackagesUnavailable(
+            packageNames: Array<out String>,
+            user: UserHandle,
+            replacing: Boolean,
+        ) {
+            trySend(Unit)
+        }
+    }
+    val launcherApps = launcherApps()
+    launcherApps.registerCallback(callback, Handler(Looper.getMainLooper()))
+    awaitClose { launcherApps.unregisterCallback(callback) }
+}.onStart { emit(Unit) }
 
 private fun Drawable.toImageBitmap(): ImageBitmap {
     val bitmap = Bitmap.createBitmap(

@@ -25,6 +25,7 @@ import com.fairphone.settings.switchbutton.util.SwitchButtonSettingsUtils
 import com.fairphone.settings.switchbutton.util.getAppName
 import com.fairphone.settings.switchbutton.util.getLaunchableApps
 import com.fairphone.settings.switchbutton.util.getUserForSerial
+import com.fairphone.settings.switchbutton.util.launcherAppsChanges
 import com.fairphone.settings.switchbutton.util.userManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -62,7 +63,8 @@ class SwitchButtonSettingsViewModel(
     private val launchAppName = combine(
         appPrefs.getLaunchAppComponentFlow(),
         appPrefs.getLaunchAppUserSerialFlow(),
-    ) { component, userSerial ->
+        context.launcherAppsChanges(),
+    ) { component, userSerial, _ ->
         component?.let { context.getAppName(it, userSerial) }
     }.flowOn(Dispatchers.IO)
 
