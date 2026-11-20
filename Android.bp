@@ -16,7 +16,8 @@ package {
 
 // privapp permissions
 prebuilt_etc {
-    name: "privapp_permissions_SwitchButtonSettings",
+    name: "privapp_permissions_SwitchButtonSettings_dev",
+    overrides: ["privapp_permissions_SwitchButtonSettings"],
     sub_dir: "permissions",
     src: "privapp-permissions-com.fairphone.settings.switchbutton.xml",
     filename_from_src: true,
@@ -24,7 +25,8 @@ prebuilt_etc {
 
 // default permissions
 prebuilt_etc {
-    name: "default_permissions_SwitchButtonSettings",
+    name: "default_permissions_SwitchButtonSettings_dev",
+    overrides: ["default_permissions_SwitchButtonSettings"],
     sub_dir: "default-permissions",
     src: "default-permissions-com.fairphone.settings.switchbutton.xml",
     filename_from_src: true,
@@ -42,7 +44,8 @@ java_library {
 
 // app package
 android_app {
-    name: "SwitchButtonSettings",
+    name: "SwitchButtonSettings_dev",
+    overrides: ["SwitchButtonSettings"],
     platform_apis: true,
     privileged: true,
     certificate: "platform",
@@ -63,6 +66,7 @@ android_app {
         "androidx.compose.foundation_foundation",
         "androidx.compose.runtime_runtime",
         "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-core",
         "androidx.compose.ui_ui",
         "androidx.compose.ui_ui-tooling",
         "androidx.compose.ui_ui-graphics",
@@ -70,7 +74,7 @@ android_app {
         "androidx.lifecycle_lifecycle-viewmodel-compose",
     ],
     required : [
-        "privapp_permissions_SwitchButtonSettings",
-        "default_permissions_SwitchButtonSettings",
+        "privapp_permissions_SwitchButtonSettings_dev",
+        "default_permissions_SwitchButtonSettings_dev",
     ],
 }
