@@ -83,7 +83,7 @@ fun SwitchButtonSettingsScreen(viewModel: SwitchButtonSettingsViewModel = viewMo
     SwitchButtonSettingsScreen(
         actions = uiState.switchButtonActions,
         selectedSetting = uiState.selectedSwitchButtonAction,
-        enabled = uiState.switchState == SwitchState.UP,
+        enabled = uiState.switchState == SwitchState.UP || uiState.switchState == SwitchState.ERROR,
         onSettingSelected = { setting ->
             viewModel.onUiEvent(UiEvent.SwitchActionSelected(setting))
         },
