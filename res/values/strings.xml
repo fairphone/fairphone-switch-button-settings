@@ -39,7 +39,7 @@
     <string name="action_summary_do_not_disturb">Only people and apps you allow</string>
     <string name="action_summary_nothing">The switch does nothing</string>
     <!-- Summary of the sound profiles row when it is not selected. %1$s: profile when the switch is down, %2$s: when it is up. -->
-    <string name="action_summary_sound_profiles">Down: %1$s · Up: %2$s</string>
+    <string name="action_summary_sound_profiles">Up: %1$s · Down: %2$s</string>
 
     <string name="section_fairphone" translatable="false">Fairphone</string>
     <string name="section_quiet">Quiet</string>

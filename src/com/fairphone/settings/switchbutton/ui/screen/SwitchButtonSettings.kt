@@ -313,8 +313,8 @@ private fun ActionRow(
     val summary = when {
         isSoundProfiles && !selected && soundProfileOptions != null -> stringResource(
             R.string.action_summary_sound_profiles,
-            stringResource(soundProfileOptions.second.titleResId),
             stringResource(soundProfileOptions.first.titleResId),
+            stringResource(soundProfileOptions.second.titleResId),
         )
 
         else -> action.summaryResId?.let { stringResource(it) }
@@ -334,16 +334,16 @@ private fun ActionRow(
         } else if (isSoundProfiles && selected) {
             {
                 SoundProfileChoice(
-                    positionLabel = stringResource(R.string.switch_down),
-                    selected = soundProfileOptions?.second,
-                    enabled = enabled,
-                    onSelected = onSoundDownSelected,
-                )
-                SoundProfileChoice(
                     positionLabel = stringResource(R.string.switch_up),
                     selected = soundProfileOptions?.first,
                     enabled = enabled,
                     onSelected = onSoundUpSelected,
+                )
+                SoundProfileChoice(
+                    positionLabel = stringResource(R.string.switch_down),
+                    selected = soundProfileOptions?.second,
+                    enabled = enabled,
+                    onSelected = onSoundDownSelected,
                 )
             }
         } else {
