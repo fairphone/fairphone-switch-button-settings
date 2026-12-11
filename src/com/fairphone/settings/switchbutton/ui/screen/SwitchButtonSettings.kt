@@ -41,7 +41,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.booleanResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -65,7 +64,6 @@ import com.fairphone.settings.switchbutton.ui.component.SettingsRadioRow
 import com.fairphone.settings.switchbutton.ui.component.SettingsRowIcon
 import com.fairphone.settings.switchbutton.ui.component.SettingsSectionFooter
 import com.fairphone.settings.switchbutton.ui.component.SettingsSectionHeader
-import com.fairphone.settings.switchbutton.ui.component.SwitchCard
 import com.fairphone.settings.switchbutton.ui.component.ToggleOption
 import com.fairphone.settings.switchbutton.ui.component.VpnSetting
 import com.fairphone.settings.switchbutton.ui.theme.SwitchButtonSettingsTheme
@@ -157,7 +155,6 @@ fun SwitchButtonSettingsScreen(
         actions = uiState.switchButtonActions,
         selectedSetting = uiState.selectedSwitchButtonAction,
         switchState = uiState.switchState,
-        switchOnLeftEdge = booleanResource(R.bool.switch_on_left_edge),
         onSettingSelected = { setting ->
             viewModel.onUiEvent(UiEvent.SwitchActionSelected(setting))
         },
@@ -190,7 +187,6 @@ fun SwitchButtonSettingsScreen(
     actions: List<SwitchActionSetting>,
     selectedSetting: String,
     switchState: SwitchState,
-    switchOnLeftEdge: Boolean,
     onSettingSelected: (SwitchActionSetting) -> Unit,
     onSoundUpSelected: (SoundProfile) -> Unit,
     onSoundDownSelected: (SoundProfile) -> Unit,
@@ -205,8 +201,6 @@ fun SwitchButtonSettingsScreen(
     contentPadding: PaddingValues = PaddingValues(),
 ) {
     val enabled = switchState == SwitchState.UP || switchState == SwitchState.ERROR
-    val switchDown = switchState == SwitchState.DOWN || switchState == SwitchState.PENDING_DOWN
-    val selectedAction = actions.find { it.key == selectedSetting }
 
     Column(
         modifier = Modifier
@@ -215,23 +209,6 @@ fun SwitchButtonSettingsScreen(
             .padding(contentPadding)
             .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
     ) {
-        val nothingSelected = selectedSetting == SwitchButtonAction.DoNothing.key
-        SwitchCard(
-            where = stringResource(
-                if (switchOnLeftEdge) R.string.switch_card_edge_left else R.string.switch_card_edge_right
-            ),
-            action = if (nothingSelected || selectedAction == null) {
-                stringResource(R.string.switch_card_flip_down_nothing)
-            } else {
-                stringResource(R.string.switch_card_flip_down, stringResource(selectedAction.titleResId))
-            },
-            hint = stringResource(
-                if (nothingSelected) R.string.switch_card_choose_below else R.string.switch_card_flip_up_to_stop
-            ),
-            switchOnLeftEdge = switchOnLeftEdge,
-            switchDown = switchDown,
-        )
-
         if (!enabled) {
             SettingsSectionFooter(text = stringResource(R.string.switch_locked_notice))
         }
@@ -441,7 +418,6 @@ private fun SwitchButtonSettings_Preview() {
                 actions = actions,
                 selectedSetting = SwitchButtonAction.SoundProfiles.key,
                 switchState = SwitchState.UP,
-                switchOnLeftEdge = true,
                 onSettingSelected = {},
                 onSoundUpSelected = {},
                 onSoundDownSelected = {},
