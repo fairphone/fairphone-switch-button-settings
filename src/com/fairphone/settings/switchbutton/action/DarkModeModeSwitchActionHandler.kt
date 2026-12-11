@@ -10,37 +10,46 @@ package com.fairphone.settings.switchbutton.action
 
 import android.app.UiModeManager
 import android.content.Context
+import android.content.res.Configuration
+import com.fairphone.settings.switchbutton.data.model.NightModeSetting
+import com.fairphone.settings.switchbutton.data.prefs.AppPrefs
 import com.fairphone.settings.switchbutton.util.uiModeManager
 
+/**
+ * Switch down turns on the theme the device is not using, switch up brings back the user's own
+ * theme setting.
+ */
 object DarkModeModeSwitchActionHandler : SwitchActionHandler() {
 
-    override suspend fun onSwitchStateUp(context: Context): Result<Unit> {
-        return toggleDarkMode(context, enable = false)
-    }
-
-    override suspend fun onSwitchStateDown(context: Context): Result<Unit> {
-        return toggleDarkMode(context, enable = true)
-    }
-
-    /**
-     * Toggles the dark mode for the device.
-     *
-     * This method enables or disables the dark mode by adjusting the `UiModeManager` night mode settings.
-     *
-     * @param context The context used to retrieve the system's `UiModeManager` service.
-     * @param enable A boolean flag indicating whether to enable or disable dark mode.
-     *               Set to `true` to enable dark mode or `false` to disable it.
-     * @return A [Result] containing a success status if the operation completes
-     *         without errors, or a failure status if an exception occurs.
-     */
-    private fun toggleDarkMode(context: Context, enable: Boolean): Result<Unit> {
+    override suspend fun onSwitchStateUp(context: Context): Result<Unit> = runCatching {
         val uiModeManager = context.uiModeManager()
-        uiModeManager.nightMode = if (enable) {
-            UiModeManager.MODE_NIGHT_YES
+        // Without a saved mode (switch flipped down by an older version) fall back to light.
+        val setting = AppPrefs(context).takeNightModeToRestore()
+            ?: NightModeSetting(UiModeManager.MODE_NIGHT_NO, UiModeManager.MODE_NIGHT_CUSTOM_TYPE_SCHEDULE)
+        if (setting.nightMode == UiModeManager.MODE_NIGHT_CUSTOM) {
+            // setNightMode(MODE_NIGHT_CUSTOM) always picks the custom schedule, not bedtime.
+            uiModeManager.setNightModeCustomType(setting.customType)
         } else {
-            UiModeManager.MODE_NIGHT_NO
+            uiModeManager.nightMode = setting.nightMode
         }
+    }
 
-        return Result.success(Unit)
+    override suspend fun onSwitchStateDown(context: Context): Result<Unit> = runCatching {
+        val uiModeManager = context.uiModeManager()
+        val nightMode = uiModeManager.nightMode
+        AppPrefs(context).setNightModeToRestore(NightModeSetting(nightMode, uiModeManager.nightModeCustomType))
+        uiModeManager.nightMode = if (isDarkThemeActive(context, nightMode)) {
+            UiModeManager.MODE_NIGHT_NO
+        } else {
+            UiModeManager.MODE_NIGHT_YES
+        }
+    }
+
+    private fun isDarkThemeActive(context: Context, nightMode: Int): Boolean {
+        if (nightMode == UiModeManager.MODE_NIGHT_YES) return true
+        if (nightMode == UiModeManager.MODE_NIGHT_NO) return false
+        // Automatic or scheduled theme: check which one is active right now.
+        val uiMode = context.applicationContext.resources.configuration.uiMode
+        return uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
     }
 }

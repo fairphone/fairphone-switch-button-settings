@@ -8,6 +8,7 @@
 
 package com.fairphone.settings.switchbutton.data.prefs
 
+import android.app.UiModeManager
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
@@ -19,6 +20,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.fairphone.settings.switchbutton.data.model.LaunchAppMode
+import com.fairphone.settings.switchbutton.data.model.NightModeSetting
 import com.fairphone.settings.switchbutton.data.model.SoundProfile
 import com.fairphone.settings.switchbutton.data.model.SwitchState
 import com.fairphone.settings.switchbutton.data.model.VpnError
@@ -53,6 +55,8 @@ class AppPrefs(context: Context) {
         private val KEY_VPN_SELECTED = stringPreferencesKey("vpn_selected")
         private val KEY_VPN_STARTED_BY_SWITCH = stringPreferencesKey("vpn_started_by_switch")
         private val KEY_VPN_ERROR = stringPreferencesKey("vpn_error")
+        private val KEY_NIGHT_MODE_TO_RESTORE = intPreferencesKey("night_mode_to_restore")
+        private val KEY_NIGHT_MODE_CUSTOM_TYPE_TO_RESTORE = intPreferencesKey("night_mode_custom_type_to_restore")
     }
 
     fun getLastKnownSwitchStateFlow(): Flow<SwitchState> {
@@ -178,6 +182,32 @@ class AppPrefs(context: Context) {
     suspend fun setVpnError(error: VpnError?) {
         dataStore.edit { prefs ->
             if (error == null) prefs.remove(KEY_VPN_ERROR) else prefs[KEY_VPN_ERROR] = error.name
+        }
+    }
+
+    /**
+     * Returns and clears the night mode that was active before the switch was flipped down.
+     */
+    suspend fun takeNightModeToRestore(): NightModeSetting? {
+        var setting: NightModeSetting? = null
+        dataStore.edit { prefs ->
+            setting = prefs[KEY_NIGHT_MODE_TO_RESTORE]?.let { nightMode ->
+                NightModeSetting(
+                    nightMode = nightMode,
+                    customType = prefs[KEY_NIGHT_MODE_CUSTOM_TYPE_TO_RESTORE]
+                        ?: UiModeManager.MODE_NIGHT_CUSTOM_TYPE_SCHEDULE,
+                )
+            }
+            prefs.remove(KEY_NIGHT_MODE_TO_RESTORE)
+            prefs.remove(KEY_NIGHT_MODE_CUSTOM_TYPE_TO_RESTORE)
+        }
+        return setting
+    }
+
+    suspend fun setNightModeToRestore(setting: NightModeSetting) {
+        dataStore.edit { prefs ->
+            prefs[KEY_NIGHT_MODE_TO_RESTORE] = setting.nightMode
+            prefs[KEY_NIGHT_MODE_CUSTOM_TYPE_TO_RESTORE] = setting.customType
         }
     }
 }
