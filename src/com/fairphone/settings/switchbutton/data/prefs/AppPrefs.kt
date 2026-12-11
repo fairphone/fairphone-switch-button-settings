@@ -21,6 +21,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.fairphone.settings.switchbutton.data.model.LaunchAppMode
 import com.fairphone.settings.switchbutton.data.model.SoundProfile
 import com.fairphone.settings.switchbutton.data.model.SwitchState
+import com.fairphone.settings.switchbutton.data.model.VpnError
 import com.fairphone.settings.switchbutton.util.Constants
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -49,6 +50,9 @@ class AppPrefs(context: Context) {
         private val KEY_LAUNCH_APP_MODE = stringPreferencesKey("launch_app_mode")
         private val DEFAULT_LAUNCH_APP_MODE = LaunchAppMode.EVERY_MOVEMENT
         private val KEY_LAUNCH_APP_PINNED_TASK = intPreferencesKey("launch_app_pinned_task")
+        private val KEY_VPN_SELECTED = stringPreferencesKey("vpn_selected")
+        private val KEY_VPN_STARTED_BY_SWITCH = stringPreferencesKey("vpn_started_by_switch")
+        private val KEY_VPN_ERROR = stringPreferencesKey("vpn_error")
     }
 
     fun getLastKnownSwitchStateFlow(): Flow<SwitchState> {
@@ -145,6 +149,35 @@ class AppPrefs(context: Context) {
     suspend fun setLaunchAppPinnedTask(taskId: Int?) {
         dataStore.edit { prefs ->
             if (taskId == null) prefs.remove(KEY_LAUNCH_APP_PINNED_TASK) else prefs[KEY_LAUNCH_APP_PINNED_TASK] = taskId
+        }
+    }
+
+    fun getSelectedVpnFlow(): Flow<String?> = dataStore.data.map { it[KEY_VPN_SELECTED] }
+
+    suspend fun getSelectedVpn(): String? = getSelectedVpnFlow().first()
+
+    suspend fun setSelectedVpn(key: String) {
+        dataStore.edit { prefs -> prefs[KEY_VPN_SELECTED] = key }
+    }
+
+    /** Key of the VPN the switch turned on; a VPN turned on by anyone else is never turned off. */
+    fun getVpnStartedBySwitchFlow(): Flow<String?> = dataStore.data.map { it[KEY_VPN_STARTED_BY_SWITCH] }
+
+    suspend fun getVpnStartedBySwitch(): String? = getVpnStartedBySwitchFlow().first()
+
+    suspend fun setVpnStartedBySwitch(key: String?) {
+        dataStore.edit { prefs ->
+            if (key == null) prefs.remove(KEY_VPN_STARTED_BY_SWITCH) else prefs[KEY_VPN_STARTED_BY_SWITCH] = key
+        }
+    }
+
+    fun getVpnErrorFlow(): Flow<VpnError?> = dataStore.data.map { prefs ->
+        prefs[KEY_VPN_ERROR]?.let { name -> VpnError.entries.firstOrNull { it.name == name } }
+    }
+
+    suspend fun setVpnError(error: VpnError?) {
+        dataStore.edit { prefs ->
+            if (error == null) prefs.remove(KEY_VPN_ERROR) else prefs[KEY_VPN_ERROR] = error.name
         }
     }
 }

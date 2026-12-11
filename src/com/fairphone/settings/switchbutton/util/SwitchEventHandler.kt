@@ -96,7 +96,7 @@ object SwitchEventHandler {
 
         runningJob = jobScope.launch {
             val lastKnownSwitchState = appPrefs.getLastKnownSwitchStateFlow().first()
-            if (lastKnownSwitchState == state) {
+            if (lastKnownSwitchState == state && !handler.shouldRunAgain(context, state)) {
                 Log.d(TAG, "Ignoring switch event with same state: $state")
                 return@launch
             }

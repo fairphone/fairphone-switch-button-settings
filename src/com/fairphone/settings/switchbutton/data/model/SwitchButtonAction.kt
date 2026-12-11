@@ -21,6 +21,7 @@ import com.fairphone.settings.switchbutton.action.PowerSaverModeSwitchActionHand
 import com.fairphone.settings.switchbutton.action.SoundProfilesSwitchActionHandler
 import com.fairphone.settings.switchbutton.action.SwitchActionHandler
 import com.fairphone.settings.switchbutton.action.TorchLightSwitchActionHandler
+import com.fairphone.settings.switchbutton.action.VpnSwitchActionHandler
 import com.fairphone.settings.switchbutton.action.WorkProfileSwitchActionHandler
 import com.fairphone.settings.switchbutton.action.emptyActionHandler
 
@@ -36,6 +37,7 @@ const val KEY_SWITCH_SETTING_SOUND_PROFILES = "setting_switch_sound_profiles"
 const val KEY_SWITCH_SETTING_BLUE_LIGHT_FILTER = "setting_switch_blue_light_filter"
 const val KEY_SWITCH_SETTING_LAUNCH_APP = "setting_switch_launch_app"
 const val KEY_SWITCH_SETTING_NFC = "setting_switch_nfc"
+const val KEY_SWITCH_SETTING_VPN = "setting_switch_vpn"
 
 enum class SwitchButtonAction(
     val key: String,
@@ -142,6 +144,14 @@ enum class SwitchButtonAction(
         settingValue = 12,
         actionHandler = NfcSwitchActionHandler,
     ),
+
+    Vpn(
+        key = KEY_SWITCH_SETTING_VPN,
+        titleResId = R.string.pref_title_vpn,
+        summaryResId = R.string.pref_summary_vpn,
+        settingValue = 13,
+        actionHandler = VpnSwitchActionHandler,
+    ),
     ;
 
     companion object {
@@ -158,6 +168,7 @@ enum class SwitchButtonAction(
             10 -> BlueLightFilter
             11 -> LaunchApp
             12 -> Nfc
+            13 -> Vpn
             else -> null
         }
     }
@@ -174,6 +185,7 @@ val SwitchButtonActions: List<SwitchButtonAction> = listOf(
     SwitchButtonAction.BlueLightFilter,
     SwitchButtonAction.LaunchApp,
     SwitchButtonAction.Nfc,
+    SwitchButtonAction.Vpn,
     SwitchButtonAction.DoNothing,
 )
 
@@ -189,5 +201,6 @@ val SwitchButtonActionsFairphoneSprings: List<SwitchButtonAction> = listOf(
     SwitchButtonAction.BlueLightFilter,
     SwitchButtonAction.LaunchApp,
     SwitchButtonAction.Nfc,
+    SwitchButtonAction.Vpn,
     SwitchButtonAction.DoNothing,
 )

@@ -41,6 +41,8 @@
     <string name="pref_summary_blue_light_filter">Turns on/off blue light filter</string>
     <string name="pref_title_nfc">NFC</string>
     <string name="pref_summary_nfc">Turns on/off NFC</string>
+    <string name="pref_title_vpn">VPN</string>
+    <string name="pref_summary_vpn">Turns your VPN on/off</string>
 
     <string name="sound_profile_silent">Silent</string>
     <string name="sound_profile_vibrate">Vibrate</string>

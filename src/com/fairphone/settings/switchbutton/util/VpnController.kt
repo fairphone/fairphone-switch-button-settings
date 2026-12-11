@@ -147,11 +147,16 @@ class VpnController(private val context: Context) {
         }
     }
 
-    fun isConnected(vpn: VpnInfo): Boolean = when (vpn.type) {
-        VpnType.APP -> vpnManager.getVpnConfig(vpn.userId)
-            ?.let { it.user == vpn.id && hasVpnNetwork(it.interfaze) } == true
-        VpnType.PLATFORM -> vpnManager.getLegacyVpnInfo(vpn.userId)
-            ?.let { it.key == vpn.id && it.state == LegacyVpnInfo.STATE_CONNECTED } == true
+    fun isConnected(vpn: VpnInfo): Boolean = isConnected(vpn.type, vpn.userId, vpn.id)
+
+    fun isConnected(key: String): Boolean =
+        VpnInfo.parseKey(key)?.let { (type, userId, id) -> isConnected(type, userId, id) } == true
+
+    private fun isConnected(type: VpnType, userId: Int, id: String): Boolean = when (type) {
+        VpnType.APP -> vpnManager.getVpnConfig(userId)
+            ?.let { it.user == id && hasVpnNetwork(it.interfaze) } == true
+        VpnType.PLATFORM -> vpnManager.getLegacyVpnInfo(userId)
+            ?.let { it.key == id && it.state == LegacyVpnInfo.STATE_CONNECTED } == true
     }
 
     private fun hasFailed(vpn: VpnInfo): Boolean = when (vpn.type) {

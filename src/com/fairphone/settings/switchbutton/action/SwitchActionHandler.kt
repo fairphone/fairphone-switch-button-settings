@@ -29,6 +29,9 @@ abstract class SwitchActionHandler {
         }
     }
 
+    /** Whether an event with the same state as the last handled one runs the action again. */
+    open suspend fun shouldRunAgain(context: Context, state: SwitchState): Boolean = false
+
     abstract suspend fun onSwitchStateUp(context: Context): Result<Unit>
     abstract suspend fun onSwitchStateDown(context: Context): Result<Unit>
 }
