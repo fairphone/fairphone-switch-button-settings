@@ -90,7 +90,7 @@ enum class SwitchButtonAction(
     DarkMode(
         key = KEY_SWITCH_SETTING_DARK_MODE,
         titleResId = R.string.pref_title_dark_mode,
-        iconResId = R.drawable.ic_dark_mode,
+        iconResId = R.drawable.ic_theme_switch,
         category = SwitchActionCategory.ScreenAndPower,
         settingValue = 5,
         actionHandler = DarkModeModeSwitchActionHandler,
