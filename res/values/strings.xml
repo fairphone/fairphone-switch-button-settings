@@ -71,7 +71,6 @@
         <item>battery_saver_mode</item>
     </string-array>
 
-
     <string name="pref_title_launch_app">Launch app</string>
     <string name="pref_summary_launch_app">Opens an app with the Switch</string>
     <string name="launch_app_mode_every_movement">Every movement</string>
@@ -85,4 +84,17 @@
     <string name="pref_launch_app_setting_title">App</string>
     <string name="pref_launch_app_none_selected">No app selected</string>
     <string name="pref_launch_app_mode_title">Mode</string>
+
+    <string name="pref_vpn_choose">Choose a VPN</string>
+    <string name="pref_vpn_none">No VPN set up</string>
+    <string name="pref_vpn_work">Work</string>
+    <string name="pref_vpn_hint">Turn your VPN on once in the VPN app before you use the switch. While the switch is down, Android shows this VPN as always-on.</string>
+    <string name="pref_vpn_always_on_set">Your VPN is always on. Turn this off in VPN settings to use the switch.</string>
+    <string name="pref_vpn_open_settings">VPN settings</string>
+    <string name="pref_vpn_error_not_found">The selected VPN is no longer available. Choose a VPN.</string>
+    <string name="pref_vpn_error_no_vpn">No VPN is set up. Add a VPN in VPN settings.</string>
+    <string name="pref_vpn_error_work_profile_paused">Your work profile is paused.</string>
+    <string name="pref_vpn_error_connect_failed">VPN could not be turned on. Check your internet connection, or turn your VPN on once in the VPN app.</string>
+    <string name="pref_vpn_change_action_work_profile_paused">Resume your work profile first, so the switch can turn off your work VPN.</string>
+    <string name="pref_vpn_change_action_failed">Your VPN could not be turned off. Try again.</string>
 </resources>

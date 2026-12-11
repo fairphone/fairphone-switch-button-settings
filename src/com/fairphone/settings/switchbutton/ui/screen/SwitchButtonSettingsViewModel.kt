@@ -10,27 +10,35 @@ package com.fairphone.settings.switchbutton.ui.screen
 
 import android.app.Application
 import android.content.Context
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.fairphone.settings.switchbutton.R
 import com.fairphone.settings.switchbutton.data.model.AppInfo
 import com.fairphone.settings.switchbutton.data.model.LaunchAppMode
 import com.fairphone.settings.switchbutton.data.model.SoundProfile
 import com.fairphone.settings.switchbutton.data.model.SwitchButtonAction
 import com.fairphone.settings.switchbutton.data.model.SwitchState
+import com.fairphone.settings.switchbutton.data.model.VpnError
+import com.fairphone.settings.switchbutton.data.model.VpnInfo
 import com.fairphone.settings.switchbutton.data.prefs.AppPrefs
 import com.fairphone.settings.switchbutton.util.SwitchButtonSettingsUtils
+import com.fairphone.settings.switchbutton.util.VpnController
 import com.fairphone.settings.switchbutton.util.getAppName
 import com.fairphone.settings.switchbutton.util.getLaunchableApps
 import com.fairphone.settings.switchbutton.util.getUserForSerial
 import com.fairphone.settings.switchbutton.util.launcherAppsChanges
 import com.fairphone.settings.switchbutton.util.userManager
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted.Companion.WhileSubscribed
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
@@ -43,6 +51,7 @@ import kotlinx.coroutines.withContext
 class SwitchButtonSettingsViewModel(
     context: Application,
     private val appPrefs: AppPrefs,
+    private val vpnController: VpnController,
 ) : AndroidViewModel(context) {
 
     private val switchStateFlow = appPrefs.getLastKnownSwitchStateFlow()
@@ -80,20 +89,51 @@ class SwitchButtonSettingsViewModel(
     /** `null` while the app selector is closed. */
     val appSelectorState: StateFlow<AppSelectorState?> = _appSelectorState.asStateFlow()
 
+    private val _messages = MutableSharedFlow<Int>(extraBufferCapacity = 1)
+
+    /** One-time messages, as string resource ids, to show in a toast. */
+    val messages: SharedFlow<Int> = _messages.asSharedFlow()
+
+    private val vpnsFlow = MutableStateFlow<List<VpnInfo>>(emptyList())
+
+    /** Users with an always-on VPN that the switch did not set. */
+    private val alwaysOnUsersFlow = MutableStateFlow<Set<Int>>(emptySet())
+
+    private val vpnUiState = combine(
+        vpnsFlow,
+        alwaysOnUsersFlow,
+        appPrefs.getSelectedVpnFlow(),
+        appPrefs.getVpnErrorFlow(),
+    ) { vpns, alwaysOnUsers, selectedKey, error ->
+        val userId = selectedKey?.let { VpnInfo.parseKey(it)?.second }
+            ?: vpns.singleOrNull()?.userId
+            ?: context.userId
+        VpnUiState(
+            vpns = vpns,
+            selectedKey = selectedKey,
+            alwaysOnSetByUser = userId in alwaysOnUsers,
+            error = error,
+        )
+    }
+
     val uiState = combine(
         switchStateFlow,
         switchButtonActions,
         selectedSwitchActionFlow,
         soundProfileOptions,
-        launchAppOptions,
-    ) { switchState, switchButtonActions, selectedSwitchAction, soundProfileOptions, launchAppOptions ->
+        combine(launchAppOptions, vpnUiState, ::Pair),
+    ) { switchState, switchButtonActions, selectedSwitchAction, soundProfileOptions, (launchAppOptions, vpn) ->
         UiState(
             switchState = switchState,
-            switchButtonActions = switchButtonActions,
+            // Without a VPN the action is hidden, unless it is selected and its VPN is gone.
+            switchButtonActions = switchButtonActions.filter {
+                it.key != SwitchButtonAction.Vpn.key || vpn.vpns.isNotEmpty() || selectedSwitchAction == it.key
+            },
             selectedSwitchButtonAction = selectedSwitchAction,
             soundProfileOptions = soundProfileOptions,
             launchAppName = launchAppOptions.first,
             launchAppMode = launchAppOptions.second,
+            vpn = vpn,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -161,14 +201,54 @@ class SwitchButtonSettingsViewModel(
             is UiEvent.AppSelectorClosed -> {
                 _appSelectorState.value = null
             }
+
+            is UiEvent.VpnSelected -> {
+                appPrefs.setSelectedVpn(event.vpn.key)
+                appPrefs.setVpnError(null)
+            }
+
+            UiEvent.Refresh -> refreshVpns()
         }
     }
 
-    private fun onSwitchActionSelected(setting: SwitchActionSetting) {
-        selectedSwitchActionFlow.value = setting.key
+    private suspend fun refreshVpns() = withContext(Dispatchers.IO) {
+        val startedBySwitch = appPrefs.getVpnStartedBySwitch()
+        vpnsFlow.value = vpnController.getVpns()
+        alwaysOnUsersFlow.value = context.userManager().userProfiles
+            .map { it.identifier }
+            .filter { vpnController.isAlwaysOnSetByUser(it, startedBySwitch) }
+            .toSet()
+    }
+
+    private suspend fun onSwitchActionSelected(setting: SwitchActionSetting) {
         val action = SwitchButtonAction.entries.toTypedArray().find { it.key == setting.key }
             ?: throw IllegalStateException("Unknown switch button action")
+        if (action != SwitchButtonAction.Vpn) {
+            turnOffVpnStartedBySwitch()?.let {
+                _messages.tryEmit(it)
+                return
+            }
+        }
+        selectedSwitchActionFlow.value = setting.key
         SwitchButtonSettingsUtils.setSwitchButtonAction(context, action)
+        if (action == SwitchButtonAction.Vpn && appPrefs.getSelectedVpn() == null) {
+            vpnsFlow.value.singleOrNull()?.let { appPrefs.setSelectedVpn(it.key) }
+        }
+    }
+
+    /** Turns off the VPN the switch turned on. Returns the message to show when that did not work. */
+    private suspend fun turnOffVpnStartedBySwitch(): Int? = withContext(Dispatchers.IO) {
+        val key = appPrefs.getVpnStartedBySwitch() ?: return@withContext null
+        val userId = VpnInfo.parseKey(key)?.second
+        if (userId != null && vpnController.isPaused(userId)) {
+            return@withContext R.string.pref_vpn_change_action_work_profile_paused
+        }
+        runCatching { vpnController.stop(key) }.onFailure {
+            Log.e(TAG, "Could not turn off the VPN the switch turned on", it)
+            return@withContext R.string.pref_vpn_change_action_failed
+        }
+        appPrefs.setVpnStartedBySwitch(null)
+        null
     }
 
     private suspend fun onSoundProfileUpSelected(soundProfile: SoundProfile) {
@@ -227,13 +307,16 @@ class SwitchButtonSettingsViewModel(
     }
 
     companion object {
+        private const val TAG = "SwitchButtonSettingsViewModel"
+
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val application =
                     this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as Application
                 SwitchButtonSettingsViewModel(
                     application,
-                    AppPrefs(application)
+                    AppPrefs(application),
+                    VpnController(application),
                 )
             }
         }
@@ -247,6 +330,7 @@ data class UiState(
     val soundProfileOptions: Pair<SoundProfile, SoundProfile>? = null,
     val launchAppName: String? = null,
     val launchAppMode: LaunchAppMode? = null,
+    val vpn: VpnUiState = VpnUiState(),
 )
 
 data class AppSelectorState(
@@ -254,6 +338,13 @@ data class AppSelectorState(
     val selectedApp: AppInfo? = null,
     val showConfirmButton: Boolean = false,
     val showEmptyAppSelectedError: Boolean = false,
+)
+
+data class VpnUiState(
+    val vpns: List<VpnInfo> = emptyList(),
+    val selectedKey: String? = null,
+    val alwaysOnSetByUser: Boolean = false,
+    val error: VpnError? = null,
 )
 
 data class SwitchActionSetting(
@@ -272,4 +363,6 @@ sealed class UiEvent {
     data object AppSelectorAppDeselected : UiEvent()
     data object AppSelectorConfirmed : UiEvent()
     data object AppSelectorClosed : UiEvent()
+    data class VpnSelected(val vpn: VpnInfo) : UiEvent()
+    data object Refresh : UiEvent()
 }

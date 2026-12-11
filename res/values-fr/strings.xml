@@ -52,4 +52,19 @@
     <string name="pref_launch_app_setting_title">Application</string>
     <string name="pref_launch_app_none_selected">Aucune application sélectionnée</string>
     <string name="pref_launch_app_mode_title">Mode</string>
+
+    <string name="pref_title_vpn">VPN</string>
+    <string name="pref_summary_vpn">Activer/désactiver votre VPN</string>
+    <string name="pref_vpn_choose">Choisir un VPN</string>
+    <string name="pref_vpn_none">Aucun VPN configuré</string>
+    <string name="pref_vpn_work">Professionnel</string>
+    <string name="pref_vpn_hint">Activez votre VPN une fois dans l\'application VPN avant d\'utiliser le switch. Tant que le switch est vers le bas, Android affiche ce VPN comme toujours actif.</string>
+    <string name="pref_vpn_always_on_set">Votre VPN est toujours actif. Désactivez cette option dans les paramètres VPN pour utiliser le switch.</string>
+    <string name="pref_vpn_open_settings">Paramètres VPN</string>
+    <string name="pref_vpn_error_not_found">Le VPN sélectionné n\'est plus disponible. Choisissez un VPN.</string>
+    <string name="pref_vpn_error_no_vpn">Aucun VPN n\'est configuré. Ajoutez un VPN dans les paramètres VPN.</string>
+    <string name="pref_vpn_error_work_profile_paused">Votre profil professionnel est en pause.</string>
+    <string name="pref_vpn_error_connect_failed">Impossible d\'activer le VPN. Vérifiez votre connexion Internet ou activez votre VPN une fois dans l\'application VPN.</string>
+    <string name="pref_vpn_change_action_work_profile_paused">Réactivez d\'abord votre profil professionnel pour que le switch puisse désactiver votre VPN professionnel.</string>
+    <string name="pref_vpn_change_action_failed">Impossible de désactiver votre VPN. Réessayez.</string>
 </resources>

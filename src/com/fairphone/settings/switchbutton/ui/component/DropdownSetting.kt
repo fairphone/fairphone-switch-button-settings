@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -28,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.dp
 import com.fairphone.settings.switchbutton.ui.theme.prefSummaryTextStyle
 import com.fairphone.settings.switchbutton.ui.theme.prefTitleTextStyle
@@ -40,6 +43,9 @@ fun DropdownSetting(
     selectedOption: Int?,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    placeholder: String? = null,
+    optionIcons: List<Painter?>? = null,
+    optionIconDescription: String? = null,
     onOptionSelected: (Int) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -71,8 +77,20 @@ fun DropdownSetting(
                     color = MaterialTheme.colorScheme.onBackground
                 )
                 if (selectedOption != null) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Text(
+                            text = options[selectedOption],
+                            style = prefSummaryTextStyle,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        OptionIcon(optionIcons?.getOrNull(selectedOption), optionIconDescription)
+                    }
+                } else if (placeholder != null) {
                     Text(
-                        text = options[selectedOption],
+                        text = placeholder,
                         style = prefSummaryTextStyle,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -96,6 +114,9 @@ fun DropdownSetting(
                             color = MaterialTheme.colorScheme.onBackground
                         ) 
                     },
+                    trailingIcon = optionIcons?.getOrNull(index)?.let {
+                        { OptionIcon(it, optionIconDescription) }
+                    },
                     onClick = {
                         onOptionSelected(index)
                         expanded = false
@@ -104,4 +125,15 @@ fun DropdownSetting(
             }
         }
     }
+}
+
+@Composable
+private fun OptionIcon(icon: Painter?, contentDescription: String?) {
+    if (icon == null) return
+    Icon(
+        painter = icon,
+        contentDescription = contentDescription,
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.size(16.dp),
+    )
 }

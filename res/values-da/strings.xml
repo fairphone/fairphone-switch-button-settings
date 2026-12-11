@@ -52,4 +52,19 @@
     <string name="pref_launch_app_setting_title">App</string>
     <string name="pref_launch_app_none_selected">Ingen app valgt</string>
     <string name="pref_launch_app_mode_title">Tilstand</string>
+
+    <string name="pref_title_vpn">VPN</string>
+    <string name="pref_summary_vpn">Slår dit VPN til/fra</string>
+    <string name="pref_vpn_choose">Vælg et VPN</string>
+    <string name="pref_vpn_none">Intet VPN konfigureret</string>
+    <string name="pref_vpn_work">Arbejde</string>
+    <string name="pref_vpn_hint">Slå dit VPN til én gang i VPN-appen, før du bruger kontakten. Så længe kontakten er nede, viser Android dette VPN som altid aktiveret.</string>
+    <string name="pref_vpn_always_on_set">Dit VPN er altid aktiveret. Slå dette fra i VPN-indstillingerne for at bruge kontakten.</string>
+    <string name="pref_vpn_open_settings">VPN-indstillinger</string>
+    <string name="pref_vpn_error_not_found">Det valgte VPN er ikke længere tilgængeligt. Vælg et VPN.</string>
+    <string name="pref_vpn_error_no_vpn">Der er ikke konfigureret noget VPN. Tilføj et VPN i VPN-indstillingerne.</string>
+    <string name="pref_vpn_error_work_profile_paused">Din arbejdsprofil er sat på pause.</string>
+    <string name="pref_vpn_error_connect_failed">VPN kunne ikke slås til. Tjek din internetforbindelse, eller slå dit VPN til én gang i VPN-appen.</string>
+    <string name="pref_vpn_change_action_work_profile_paused">Genoptag din arbejdsprofil først, så kontakten kan slå dit arbejds-VPN fra.</string>
+    <string name="pref_vpn_change_action_failed">Dit VPN kunne ikke slås fra. Prøv igen.</string>
 </resources>

@@ -8,6 +8,9 @@
 
 package com.fairphone.settings.switchbutton.ui.screen
 
+import android.content.Intent
+import android.provider.Settings
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,6 +31,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.fairphone.settings.switchbutton.R
@@ -44,9 +49,11 @@ import com.fairphone.settings.switchbutton.data.model.LaunchAppModes
 import com.fairphone.settings.switchbutton.data.model.SoundProfile
 import com.fairphone.settings.switchbutton.data.model.SwitchButtonAction
 import com.fairphone.settings.switchbutton.data.model.SwitchState
+import com.fairphone.settings.switchbutton.data.model.VpnInfo
 import com.fairphone.settings.switchbutton.ui.component.AppSetting
 import com.fairphone.settings.switchbutton.ui.component.DropdownSetting
 import com.fairphone.settings.switchbutton.ui.component.RadioButtonSetting
+import com.fairphone.settings.switchbutton.ui.component.VpnSetting
 import com.fairphone.settings.switchbutton.ui.theme.SwitchButtonSettingsTheme
 import com.fairphone.settings.switchbutton.ui.theme.prefScreenHeaderTextStyle
 import com.fairphone.settings.switchbutton.ui.theme.prefSummaryTextStyle
@@ -90,7 +97,19 @@ fun SwitchButtonSettings(
 
 @Composable
 fun SwitchButtonSettingsScreen(viewModel: SwitchButtonSettingsViewModel) {
+    val context = LocalContext.current.applicationContext
+
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(viewModel) {
+        viewModel.messages.collect { Toast.makeText(context, it, Toast.LENGTH_LONG).show() }
+    }
+
+    // VPNs can be added, removed or made always-on in Settings while this screen is in the background.
+    LifecycleResumeEffect(Unit) {
+        viewModel.onUiEvent(UiEvent.Refresh)
+        onPauseOrDispose {}
+    }
 
     SwitchButtonSettingsScreen(
         actions = uiState.switchButtonActions,
@@ -114,6 +133,12 @@ fun SwitchButtonSettingsScreen(viewModel: SwitchButtonSettingsViewModel) {
         onLaunchAppModeSelected = {
             viewModel.onUiEvent(UiEvent.LaunchAppModeSelected(it))
         },
+        vpn = uiState.vpn,
+        showVpnError = uiState.switchState == SwitchState.ERROR,
+        onVpnSelected = { viewModel.onUiEvent(UiEvent.VpnSelected(it)) },
+        onOpenVpnSettings = {
+            context.startActivity(Intent(Settings.ACTION_VPN_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        },
     )
 }
 
@@ -130,6 +155,10 @@ fun SwitchButtonSettingsScreen(
     onLaunchAppClick: () -> Unit = {},
     launchAppMode: LaunchAppMode? = null,
     onLaunchAppModeSelected: (LaunchAppMode) -> Unit = {},
+    vpn: VpnUiState = VpnUiState(),
+    showVpnError: Boolean = false,
+    onVpnSelected: (VpnInfo) -> Unit = {},
+    onOpenVpnSettings: () -> Unit = {},
 ) {
     val scrollState = rememberScrollState()
 
@@ -217,6 +246,20 @@ fun SwitchButtonSettingsScreen(
                                 )
                             }
                         },
+                    )
+                } else if (action.key == SwitchButtonAction.Vpn.key) {
+                    VpnSetting(
+                        title = stringResource(action.titleResId),
+                        summary = stringResource(action.summaryResId),
+                        selected = selectedSetting == action.key,
+                        enabled = enabled,
+                        vpns = vpn.vpns,
+                        selectedVpnKey = vpn.selectedKey,
+                        alwaysOnSetByUser = vpn.alwaysOnSetByUser,
+                        error = vpn.error.takeIf { showVpnError },
+                        onRadioButtonClicked = { onSettingSelected(action) },
+                        onVpnSelected = onVpnSelected,
+                        onOpenVpnSettings = onOpenVpnSettings,
                     )
                 } else {
                     RadioButtonSetting(

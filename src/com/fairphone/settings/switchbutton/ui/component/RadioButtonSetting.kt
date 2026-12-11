@@ -48,6 +48,7 @@ fun RadioButtonSetting(
     onSwitchUpOptionSelected: ((Int) -> Unit)? = null,
     onSwitchDownOptionSelected: ((Int) -> Unit)? = null,
     selectedContent: (@Composable () -> Unit)? = null,
+    footer: (@Composable () -> Unit)? = null,
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -108,6 +109,8 @@ fun RadioButtonSetting(
             if (selected && selectedContent != null) {
                 selectedContent()
             }
+
+            footer?.invoke()
         }
 
         if (icon != null) {

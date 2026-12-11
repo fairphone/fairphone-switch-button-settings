@@ -52,4 +52,19 @@
     <string name="pref_launch_app_setting_title">App</string>
     <string name="pref_launch_app_none_selected">Keine App ausgewählt</string>
     <string name="pref_launch_app_mode_title">Modus</string>
+
+    <string name="pref_title_vpn">VPN</string>
+    <string name="pref_summary_vpn">Schaltet dein VPN ein/aus</string>
+    <string name="pref_vpn_choose">VPN auswählen</string>
+    <string name="pref_vpn_none">Kein VPN eingerichtet</string>
+    <string name="pref_vpn_work">Arbeit</string>
+    <string name="pref_vpn_hint">Schalte dein VPN einmal in der VPN-App ein, bevor du den Switch verwendest. Solange der Switch unten ist, zeigt Android dieses VPN als durchgehend aktiv an.</string>
+    <string name="pref_vpn_always_on_set">Dein VPN ist durchgehend aktiv. Deaktiviere dies in den VPN-Einstellungen, um den Switch zu verwenden.</string>
+    <string name="pref_vpn_open_settings">VPN-Einstellungen</string>
+    <string name="pref_vpn_error_not_found">Das ausgewählte VPN ist nicht mehr verfügbar. Wähle ein VPN aus.</string>
+    <string name="pref_vpn_error_no_vpn">Es ist kein VPN eingerichtet. Füge in den VPN-Einstellungen ein VPN hinzu.</string>
+    <string name="pref_vpn_error_work_profile_paused">Dein Arbeitsprofil ist pausiert.</string>
+    <string name="pref_vpn_error_connect_failed">Das VPN konnte nicht eingeschaltet werden. Prüfe deine Internetverbindung oder schalte dein VPN einmal in der VPN-App ein.</string>
+    <string name="pref_vpn_change_action_work_profile_paused">Setze zuerst dein Arbeitsprofil fort, damit der Switch dein Arbeits-VPN ausschalten kann.</string>
+    <string name="pref_vpn_change_action_failed">Dein VPN konnte nicht ausgeschaltet werden. Versuche es noch einmal.</string>
 </resources>
