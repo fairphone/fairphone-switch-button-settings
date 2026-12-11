@@ -16,16 +16,24 @@ import kotlinx.coroutines.flow.first
 
 object LaunchAppSwitchActionHandler : SwitchActionHandler() {
 
-    override suspend fun onSwitchStateUp(context: Context): Result<Unit> {
+    override suspend fun onSwitchStateUp(context: Context): Result<Unit> = handleSwitchUp(context)
+
+    override suspend fun onSwitchStateDown(context: Context): Result<Unit> = handleSwitchDown(context)
+
+    private suspend fun handleSwitchUp(context: Context): Result<Unit> {
         val launchAppService = LaunchAppService()
-        return when (AppPrefs(context).getLaunchAppModeFlow().first()) {
+        val appPrefs = AppPrefs(context)
+        if (appPrefs.getLaunchAppPinnedTask() != null) {
+            return launchAppService.stopKiosk(context)
+        }
+        return when (appPrefs.getLaunchAppModeFlow().first()) {
             LaunchAppMode.EVERY_MOVEMENT -> launchAppService.launchApp(context, kiosk = false)
-            LaunchAppMode.ON_ONLY -> Result.success(Unit)
-            LaunchAppMode.KIOSK -> launchAppService.stopKiosk()
+            LaunchAppMode.ON_ONLY,
+            LaunchAppMode.KIOSK -> Result.success(Unit)
         }
     }
 
-    override suspend fun onSwitchStateDown(context: Context): Result<Unit> {
+    private suspend fun handleSwitchDown(context: Context): Result<Unit> {
         val launchAppService = LaunchAppService()
         return when (AppPrefs(context).getLaunchAppModeFlow().first()) {
             LaunchAppMode.EVERY_MOVEMENT,

@@ -14,6 +14,7 @@ import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -47,6 +48,7 @@ class AppPrefs(context: Context) {
         private val KEY_LAUNCH_APP_USER_SERIAL = longPreferencesKey("launch_app_user_serial")
         private val KEY_LAUNCH_APP_MODE = stringPreferencesKey("launch_app_mode")
         private val DEFAULT_LAUNCH_APP_MODE = LaunchAppMode.EVERY_MOVEMENT
+        private val KEY_LAUNCH_APP_PINNED_TASK = intPreferencesKey("launch_app_pinned_task")
     }
 
     fun getLastKnownSwitchStateFlow(): Flow<SwitchState> {
@@ -135,6 +137,14 @@ class AppPrefs(context: Context) {
     suspend fun setLaunchAppMode(mode: LaunchAppMode) {
         dataStore.edit { prefs ->
             prefs[KEY_LAUNCH_APP_MODE] = mode.name
+        }
+    }
+
+    suspend fun getLaunchAppPinnedTask(): Int? = dataStore.data.map { it[KEY_LAUNCH_APP_PINNED_TASK] }.first()
+
+    suspend fun setLaunchAppPinnedTask(taskId: Int?) {
+        dataStore.edit { prefs ->
+            if (taskId == null) prefs.remove(KEY_LAUNCH_APP_PINNED_TASK) else prefs[KEY_LAUNCH_APP_PINNED_TASK] = taskId
         }
     }
 }

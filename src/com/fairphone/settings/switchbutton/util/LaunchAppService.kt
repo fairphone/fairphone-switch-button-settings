@@ -38,10 +38,27 @@ class LaunchAppService {
         private const val WAKE_REASON_APPLICATION = 2
     }
 
-    fun stopKiosk(): Result<Unit> {
-        Log.d(Constants.LOG_TAG, "Stopping kiosk")
-        ActivityTaskManager.getService().stopSystemLockTaskMode()
-        return Result.success(Unit)
+    /** Unpins and closes the task the switch pinned. */
+    suspend fun stopKiosk(context: Context): Result<Unit> = runCatching {
+        val appPrefs = AppPrefs(context)
+        val pinnedTaskId = appPrefs.getLaunchAppPinnedTask() ?: return@runCatching
+
+        val activityTaskManager = ActivityTaskManager.getService()
+        val frontTaskId = ActivityTaskManager.getInstance().getTasks(1).firstOrNull()?.taskId
+        if (activityTaskManager.lockTaskModeState != ActivityManager.LOCK_TASK_MODE_PINNED ||
+            frontTaskId != pinnedTaskId
+        ) {
+            Log.d(Constants.LOG_TAG, "Task $pinnedTaskId is no longer pinned")
+            appPrefs.setLaunchAppPinnedTask(null)
+            return@runCatching
+        }
+        Log.d(Constants.LOG_TAG, "Stopping kiosk and closing task $pinnedTaskId")
+        activityTaskManager.stopSystemLockTaskMode()
+        check(activityTaskManager.lockTaskModeState == ActivityManager.LOCK_TASK_MODE_NONE) {
+            "Could not unpin task $pinnedTaskId"
+        }
+        activityTaskManager.removeTask(pinnedTaskId)
+        appPrefs.setLaunchAppPinnedTask(null)
     }
 
     suspend fun launchApp(context: Context, kiosk: Boolean): Result<Unit> {
@@ -69,6 +86,7 @@ class LaunchAppService {
         val taskId = startMainActivityAndGetTaskId(context, component, user)
             ?: return Result.failure(Exception("Could not find task of $component"))
         Log.d(Constants.LOG_TAG, "Pinning task $taskId")
+        appPrefs.setLaunchAppPinnedTask(taskId)
         ActivityTaskManager.getService().startSystemLockTaskMode(taskId)
         return Result.success(Unit)
     }
