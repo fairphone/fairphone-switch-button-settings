@@ -13,6 +13,7 @@ object Constants {
 
     const val ACTION_SWITCH_BUTTON = "com.fairphone.action.SWITCH_STATE_CHANGED"
     const val ACTION_SPRING_LAUNCHER_SETTINGS = "com.fairphone.action.SPRING_LAUNCHER_SETTINGS"
+    const val ACTION_MANAGE_MOMENTS = "com.fairphone.action.MANAGE_MOMENTS"
 
     const val EXTRA_SWITCH_STATUS = "com.fairphone.extra.SWITCH_STATUS"
 

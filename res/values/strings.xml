@@ -56,6 +56,7 @@
     <string name="switch_locked_notice">Flip the Switch up to change what it does</string>
 
     <string name="navigate_up">Navigate up</string>
+    <string name="moments_settings">Moment settings</string>
 
     <string-array name="switch_pref_entries">
         <item>@string/pref_title_digital_detox</item>

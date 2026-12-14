@@ -99,6 +99,7 @@ fun SettingsRadioRow(
     summary: String? = null,
     enabled: Boolean = true,
     leading: (@Composable () -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
     extraContent: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val tall = summary != null || extraContent != null
@@ -152,6 +153,8 @@ fun SettingsRadioRow(
             }
             extraContent?.invoke(this)
         }
+
+        trailing?.invoke()
 
         RadioButton(
             selected = selected,

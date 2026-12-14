@@ -39,6 +39,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -68,6 +69,7 @@ import com.fairphone.settings.switchbutton.ui.component.ToggleOption
 import com.fairphone.settings.switchbutton.ui.component.VpnSetting
 import com.fairphone.settings.switchbutton.ui.theme.SwitchButtonSettingsTheme
 import com.fairphone.settings.switchbutton.util.SwitchButtonSettingsUtils
+import com.fairphone.settings.switchbutton.util.manageMomentsIntent
 
 private val SoundProfileOrder = listOf(
     SoundProfile.VIBRATE,
@@ -284,7 +286,11 @@ private fun ActionRow(
     onSoundDownSelected: (SoundProfile) -> Unit,
     selectedContent: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
+    val context = LocalContext.current
     val isSoundProfiles = action.key == SwitchButtonAction.SoundProfiles.key
+    val manageMomentsIntent = remember(action.key) {
+        if (action.key == SwitchButtonAction.FairphoneMoments.key) context.manageMomentsIntent() else null
+    }
     val iconResId = action.iconResId
 
     val summary = when {
@@ -305,6 +311,16 @@ private fun ActionRow(
         onClick = onClick,
         leading = {
             if (iconResId != null) SettingsRowIcon(iconResId) else MomentsMark(enabled = enabled)
+        },
+        trailing = manageMomentsIntent?.let { intent ->
+            {
+                IconButton(onClick = { context.startActivity(intent) }) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_settings),
+                        contentDescription = stringResource(R.string.moments_settings),
+                    )
+                }
+            }
         },
         extraContent = if (selected && selectedContent != null) {
             selectedContent

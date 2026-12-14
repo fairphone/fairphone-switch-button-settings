@@ -70,6 +70,16 @@ fun Context.isPackageAvailable(packageName: String): Boolean = try {
 }
 
 /**
+ * Intent for the Moments screen that lists all Moments to change their settings, or null when the
+ * installed Moments app does not have it.
+ */
+fun Context.manageMomentsIntent(): Intent? {
+    val intent = Intent(Constants.ACTION_MANAGE_MOMENTS)
+        .setPackage(Constants.FAIRPHONE_MOMENTS_PACKAGE_NAME)
+    return intent.takeIf { packageManager.resolveActivity(it, 0) != null }
+}
+
+/**
  * Start the fairphone moments settings activity.
  */
 fun Context.startFairphoneMomentsSettings() {
