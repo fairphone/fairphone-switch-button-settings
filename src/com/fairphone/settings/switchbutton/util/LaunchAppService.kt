@@ -25,6 +25,7 @@ import com.fairphone.settings.switchbutton.data.prefs.AppPrefs
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.resume
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -33,15 +34,17 @@ class LaunchAppService {
     companion object {
         private const val UNLOCK_TIMEOUT_MS = 60_000L
         private const val TASK_ID_TIMEOUT_MS = 5_000L
+        private const val LOCK_TASK_TIMEOUT_MS = 2_000L
+        private const val LOCK_TASK_POLL_INTERVAL_MS = 100L
 
         // PowerManager.WAKE_REASON_APPLICATION, hidden in the public SDK.
         private const val WAKE_REASON_APPLICATION = 2
     }
 
-    /** Unpins and closes the task the switch pinned. */
-    suspend fun stopKiosk(context: Context): Result<Unit> = runCatching {
+    /** Unpins and closes the task the switch pinned. Returns false when it was no longer pinned. */
+    suspend fun stopKiosk(context: Context): Result<Boolean> = runCatching {
         val appPrefs = AppPrefs(context)
-        val pinnedTaskId = appPrefs.getLaunchAppPinnedTask() ?: return@runCatching
+        val pinnedTaskId = appPrefs.getLaunchAppPinnedTask() ?: return@runCatching false
 
         val activityTaskManager = ActivityTaskManager.getService()
         val frontTaskId = ActivityTaskManager.getInstance().getTasks(1).firstOrNull()?.taskId
@@ -50,15 +53,16 @@ class LaunchAppService {
         ) {
             Log.d(Constants.LOG_TAG, "Task $pinnedTaskId is no longer pinned")
             appPrefs.setLaunchAppPinnedTask(null)
-            return@runCatching
+            return@runCatching false
         }
         Log.d(Constants.LOG_TAG, "Stopping kiosk and closing task $pinnedTaskId")
         activityTaskManager.stopSystemLockTaskMode()
-        check(activityTaskManager.lockTaskModeState == ActivityManager.LOCK_TASK_MODE_NONE) {
+        check(awaitLockTaskModeState(ActivityManager.LOCK_TASK_MODE_NONE)) {
             "Could not unpin task $pinnedTaskId"
         }
         activityTaskManager.removeTask(pinnedTaskId)
         appPrefs.setLaunchAppPinnedTask(null)
+        true
     }
 
     suspend fun launchApp(context: Context, kiosk: Boolean): Result<Unit> {
@@ -83,11 +87,24 @@ class LaunchAppService {
             return Result.success(Unit)
         }
 
+        val activityTaskManager = ActivityTaskManager.getService()
+        if (activityTaskManager.lockTaskModeState != ActivityManager.LOCK_TASK_MODE_NONE) {
+            return if (findFrontTask(component, user) != null) {
+                Result.success(Unit)
+            } else {
+                Result.failure(Exception("Another app is pinned"))
+            }
+        }
+
         val taskId = startMainActivityAndGetTaskId(context, component, user)
             ?: return Result.failure(Exception("Could not find task of $component"))
         Log.d(Constants.LOG_TAG, "Pinning task $taskId")
         appPrefs.setLaunchAppPinnedTask(taskId)
-        ActivityTaskManager.getService().startSystemLockTaskMode(taskId)
+        activityTaskManager.startSystemLockTaskMode(taskId)
+        if (!awaitLockTaskModeState(ActivityManager.LOCK_TASK_MODE_PINNED)) {
+            appPrefs.setLaunchAppPinnedTask(null)
+            return Result.failure(Exception("Could not pin task $taskId"))
+        }
         return Result.success(Unit)
     }
 
@@ -135,6 +152,15 @@ class LaunchAppService {
         } finally {
             listener?.let { activityTaskManager.unregisterTaskStackListener(it) }
         }
+    }
+
+    private suspend fun awaitLockTaskModeState(state: Int): Boolean {
+        val activityTaskManager = ActivityTaskManager.getService()
+        return withTimeoutOrNull(LOCK_TASK_TIMEOUT_MS.milliseconds) {
+            while (activityTaskManager.lockTaskModeState != state) {
+                delay(LOCK_TASK_POLL_INTERVAL_MS)
+            }
+        } != null
     }
 
     private fun findFrontTask(component: ComponentName, user: UserHandle): Int? =

@@ -22,11 +22,11 @@ object LaunchAppSwitchActionHandler : SwitchActionHandler() {
 
     private suspend fun handleSwitchUp(context: Context): Result<Unit> {
         val launchAppService = LaunchAppService()
-        val appPrefs = AppPrefs(context)
-        if (appPrefs.getLaunchAppPinnedTask() != null) {
-            return launchAppService.stopKiosk(context)
+        val stopped = launchAppService.stopKiosk(context).getOrElse { return Result.failure(it) }
+        if (stopped) {
+            return Result.success(Unit)
         }
-        return when (appPrefs.getLaunchAppModeFlow().first()) {
+        return when (AppPrefs(context).getLaunchAppModeFlow().first()) {
             LaunchAppMode.EVERY_MOVEMENT -> launchAppService.launchApp(context, kiosk = false)
             LaunchAppMode.ON_ONLY,
             LaunchAppMode.KIOSK -> Result.success(Unit)
