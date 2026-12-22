@@ -101,6 +101,11 @@ class LaunchAppService {
         component: ComponentName,
         user: UserHandle,
     ): Int? {
+        findFrontTask(component, user)?.let { taskId ->
+            startMainActivity(context, component, user)
+            return taskId
+        }
+
         val activityTaskManager = ActivityTaskManager.getService()
         var listener: TaskStackListener? = null
         try {
@@ -131,6 +136,11 @@ class LaunchAppService {
             listener?.let { activityTaskManager.unregisterTaskStackListener(it) }
         }
     }
+
+    private fun findFrontTask(component: ComponentName, user: UserHandle): Int? =
+        ActivityTaskManager.getInstance().getTasks(1).firstOrNull()
+            ?.takeIf { it.baseActivity?.packageName == component.packageName && it.userId == user.identifier }
+            ?.taskId
 
     private suspend fun dismissKeyguardAsync(context: Context): Boolean {
         if (!context.keyguardManager().isKeyguardLocked) {
