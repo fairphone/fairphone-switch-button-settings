@@ -133,6 +133,8 @@ fun Context.getLaunchableApps(): List<AppInfo> {
 fun Context.isWorkProfile(user: UserHandle): Boolean =
     launcherApps().getLauncherUserInfo(user)?.userType == UserManager.USER_TYPE_PROFILE_MANAGED
 
+fun Context.hasWorkProfile(): Boolean = userManager().userProfiles.any { isWorkProfile(it) }
+
 /** @return the current user if [userSerial] is null, or null if that user no longer exists. */
 fun Context.getUserForSerial(userSerial: Long?): UserHandle? {
     if (userSerial == null) {

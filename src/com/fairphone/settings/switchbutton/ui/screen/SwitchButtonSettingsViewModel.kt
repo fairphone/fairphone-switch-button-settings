@@ -33,6 +33,7 @@ import com.fairphone.settings.switchbutton.util.VpnController
 import com.fairphone.settings.switchbutton.util.getAppName
 import com.fairphone.settings.switchbutton.util.getLaunchableApps
 import com.fairphone.settings.switchbutton.util.getUserForSerial
+import com.fairphone.settings.switchbutton.util.hasWorkProfile
 import com.fairphone.settings.switchbutton.util.launcherAppsChanges
 import com.fairphone.settings.switchbutton.util.userManager
 import kotlinx.coroutines.Dispatchers
@@ -97,6 +98,8 @@ class SwitchButtonSettingsViewModel(
     /** One-time messages, as string resource ids, to show in a toast. */
     val messages: SharedFlow<Int> = _messages.asSharedFlow()
 
+    private val hasWorkProfileFlow = MutableStateFlow(context.hasWorkProfile())
+
     private val vpnsFlow = MutableStateFlow<List<VpnInfo>>(emptyList())
 
     /** Users with an always-on VPN that the switch did not set. */
@@ -124,13 +127,17 @@ class SwitchButtonSettingsViewModel(
         switchButtonActions,
         selectedSwitchActionFlow,
         soundProfileOptions,
-        combine(launchAppOptions, vpnUiState, ::Pair),
-    ) { switchState, switchButtonActions, selectedSwitchAction, soundProfileOptions, (launchAppOptions, vpn) ->
+        combine(launchAppOptions, vpnUiState, hasWorkProfileFlow, ::Triple),
+    ) { switchState, switchButtonActions, selectedSwitchAction, soundProfileOptions, (launchAppOptions, vpn, hasWorkProfile) ->
         UiState(
             switchState = switchState,
-            // Without a VPN the action is hidden, unless it is selected and its VPN is gone.
+            // Without a VPN or a work profile the action is hidden, unless it is selected.
             switchButtonActions = switchButtonActions.filter {
-                it.key != SwitchButtonAction.Vpn.key || vpn.vpns.isNotEmpty() || selectedSwitchAction == it.key
+                when (it.key) {
+                    SwitchButtonAction.Vpn.key -> vpn.vpns.isNotEmpty() || selectedSwitchAction == it.key
+                    SwitchButtonAction.WorkProfile.key -> hasWorkProfile || selectedSwitchAction == it.key
+                    else -> true
+                }
             },
             selectedSwitchButtonAction = selectedSwitchAction,
             soundProfileOptions = soundProfileOptions,
@@ -212,7 +219,10 @@ class SwitchButtonSettingsViewModel(
                 appPrefs.setVpnError(null)
             }
 
-            UiEvent.Refresh -> refreshVpns()
+            UiEvent.Refresh -> {
+                hasWorkProfileFlow.value = context.hasWorkProfile()
+                refreshVpns()
+            }
         }
     }
 
