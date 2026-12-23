@@ -49,10 +49,10 @@
     <string name="pref_vpn_hint">Slå på ditt VPN en gång i VPN-appen innan du använder brytaren. Så länge brytaren är nere visar Android detta VPN som alltid på.</string>
     <string name="pref_vpn_always_on_set">Ditt VPN är alltid på. Stäng av detta i VPN-inställningarna för att använda brytaren.</string>
     <string name="pref_vpn_open_settings">VPN-inställningar</string>
-    <string name="pref_vpn_error_not_found">Det valda VPN:et är inte längre tillgängligt. Välj ett VPN.</string>
-    <string name="pref_vpn_error_no_vpn">Inget VPN har konfigurerats. Lägg till ett VPN i VPN-inställningarna.</string>
+    <string name="pref_vpn_error_not_found">Det valda VPN-nätverket är inte längre tillgängligt. Välj ett annat.</string>
+    <string name="pref_vpn_error_no_vpn">Inget VPN-nätverk är konfigurerat. Lägg till ett i inställningarna.</string>
     <string name="pref_vpn_error_work_profile_paused">Din arbetsprofil är pausad.</string>
-    <string name="pref_vpn_error_connect_failed">Det gick inte att slå på VPN:et. Kontrollera din internetanslutning, eller slå på ditt VPN en gång i VPN-appen.</string>
+    <string name="pref_vpn_error_connect_failed">VPN kunde inte slås på. Kontrollera din internetanslutning eller slå på ditt VPN en gång i appen.</string>
     <string name="pref_vpn_change_action_work_profile_paused">Återuppta din arbetsprofil först, så att brytaren kan stänga av ditt arbets-VPN.</string>
     <string name="pref_vpn_change_action_failed">Det gick inte att stänga av VPN:et. Försök igen.</string>
 

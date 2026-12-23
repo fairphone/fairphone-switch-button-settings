@@ -49,10 +49,10 @@
     <string name="pref_vpn_hint">Zet je VPN één keer aan in de VPN-app voordat je de switch gebruikt. Zolang de switch omlaag staat, toont Android deze VPN als altijd aan.</string>
     <string name="pref_vpn_always_on_set">Je VPN staat altijd aan. Zet dit uit in de VPN-instellingen om de switch te gebruiken.</string>
     <string name="pref_vpn_open_settings">VPN-instellingen</string>
-    <string name="pref_vpn_error_not_found">De gekozen VPN is niet meer beschikbaar. Kies een VPN.</string>
-    <string name="pref_vpn_error_no_vpn">Er is geen VPN ingesteld. Voeg een VPN toe in de VPN-instellingen.</string>
+    <string name="pref_vpn_error_not_found">De geselecteerde VPN is niet meer beschikbaar. Kies een andere.</string>
+    <string name="pref_vpn_error_no_vpn">Er is geen VPN ingesteld. Voeg er een toe in de instellingen.</string>
     <string name="pref_vpn_error_work_profile_paused">Je werkprofiel staat op pauze.</string>
-    <string name="pref_vpn_error_connect_failed">VPN kon niet worden aangezet. Controleer je internet, of zet je VPN één keer aan in de VPN-app.</string>
+    <string name="pref_vpn_error_connect_failed">VPN kan niet worden ingeschakeld. Controleer je internetverbinding of schakel je VPN een keer in via de app.</string>
     <string name="pref_vpn_change_action_work_profile_paused">Hervat eerst je werkprofiel, zodat de switch je werk-VPN kan uitzetten.</string>
     <string name="pref_vpn_change_action_failed">Je VPN kon niet worden uitgezet. Probeer het opnieuw.</string>
 

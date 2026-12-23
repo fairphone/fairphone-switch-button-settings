@@ -49,10 +49,10 @@
     <string name="pref_vpn_hint">Activa tu VPN una vez en la aplicación de VPN antes de usar el switch. Mientras el switch esté abajo, Android muestra esta VPN como siempre activa.</string>
     <string name="pref_vpn_always_on_set">Tu VPN está siempre activa. Desactívalo en los ajustes de VPN para usar el switch.</string>
     <string name="pref_vpn_open_settings">Ajustes de VPN</string>
-    <string name="pref_vpn_error_not_found">La VPN seleccionada ya no está disponible. Elige una VPN.</string>
-    <string name="pref_vpn_error_no_vpn">No hay ninguna VPN configurada. Añade una VPN en los ajustes de VPN.</string>
+    <string name="pref_vpn_error_not_found">La VPN seleccionada ya no está disponible. Elige otra.</string>
+    <string name="pref_vpn_error_no_vpn">No hay ninguna VPN configurada. Añade una en los ajustes.</string>
     <string name="pref_vpn_error_work_profile_paused">Tu perfil de trabajo está en pausa.</string>
-    <string name="pref_vpn_error_connect_failed">No se ha podido activar la VPN. Comprueba tu conexión a Internet o activa tu VPN una vez en la aplicación de VPN.</string>
+    <string name="pref_vpn_error_connect_failed">No se pudo activar la VPN. Comprueba tu conexión a internet o activa tu VPN una vez en la aplicación.</string>
     <string name="pref_vpn_change_action_work_profile_paused">Reanuda primero tu perfil de trabajo para que el switch pueda desactivar tu VPN de trabajo.</string>
     <string name="pref_vpn_change_action_failed">No se ha podido desactivar tu VPN. Inténtalo de nuevo.</string>
 

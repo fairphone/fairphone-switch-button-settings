@@ -28,7 +28,7 @@
     <string name="pref_title_do_nothing">Rien</string>
 
     <string name="pref_title_launch_app">Ouvrir une application</string>
-    <string name="pref_summary_launch_app">Ouvre une application avec le Switch</string>
+    <string name="pref_summary_launch_app">Ouvrir une application avec le Switch</string>
     <string name="launch_app_mode_every_movement">À chaque mouvement</string>
     <string name="launch_app_mode_on_only">Uniquement à l\'activation</string>
     <string name="launch_app_mode_kiosk">Mode kiosque</string>
@@ -49,10 +49,10 @@
     <string name="pref_vpn_hint">Activez votre VPN une fois dans l\'application VPN avant d\'utiliser le switch. Tant que le switch est vers le bas, Android affiche ce VPN comme toujours actif.</string>
     <string name="pref_vpn_always_on_set">Votre VPN est toujours actif. Désactivez cette option dans les paramètres VPN pour utiliser le switch.</string>
     <string name="pref_vpn_open_settings">Paramètres VPN</string>
-    <string name="pref_vpn_error_not_found">Le VPN sélectionné n\'est plus disponible. Choisissez un VPN.</string>
-    <string name="pref_vpn_error_no_vpn">Aucun VPN n\'est configuré. Ajoutez un VPN dans les paramètres VPN.</string>
+    <string name="pref_vpn_error_not_found">Le VPN sélectionné n\'est plus disponible. Choisissez-en un autre.</string>
+    <string name="pref_vpn_error_no_vpn">Aucun VPN n\'est configuré. Ajoutez-en un dans les paramètres.</string>
     <string name="pref_vpn_error_work_profile_paused">Votre profil professionnel est en pause.</string>
-    <string name="pref_vpn_error_connect_failed">Impossible d\'activer le VPN. Vérifiez votre connexion Internet ou activez votre VPN une fois dans l\'application VPN.</string>
+    <string name="pref_vpn_error_connect_failed">Impossible d\'activer le VPN. Vérifiez votre connexion Internet ou activez votre VPN une fois dans l\'application.</string>
     <string name="pref_vpn_change_action_work_profile_paused">Réactivez d\'abord votre profil professionnel pour que le switch puisse désactiver votre VPN professionnel.</string>
     <string name="pref_vpn_change_action_failed">Impossible de désactiver votre VPN. Réessayez.</string>
 
