@@ -10,9 +10,9 @@
 <resources>
     <string name="pref_summary_switch_button">Régler l\'action associée au switch</string>
     <string name="pref_title_do_not_disturb">Ne pas déranger</string>
-    <string name="pref_title_flight_mode">Mode avion</string>
-    <string name="pref_title_torch_light">Lampe torche</string>
-    <string name="pref_title_dark_mode">Modes Sombre et Clair</string>
+    <string name="pref_title_flight_mode">Mode Avion</string>
+    <string name="pref_title_torch_light">Lampe de poche</string>
+    <string name="pref_title_dark_mode">Thème sombre/clair</string>
     <string name="pref_title_battery_saver_mode">Économiseur de batterie</string>
 
     <string name="pref_title_sound_profiles">Profils sonores</string>
@@ -24,8 +24,8 @@
     <string name="switch_up">Haut</string>
     <string name="switch_down">Bas</string>
 
-    <string name="pref_title_work_profile">Profil professionnel</string>
-    <string name="pref_title_do_nothing">Ne rien faire</string>
+    <string name="pref_title_work_profile">Mettre en pause les applis pro</string>
+    <string name="pref_title_do_nothing">Rien</string>
 
     <string name="pref_title_launch_app">Ouvrir une application</string>
     <string name="pref_summary_launch_app">Ouvre une application avec le Switch</string>
@@ -55,4 +55,20 @@
     <string name="pref_vpn_error_connect_failed">Impossible d\'activer le VPN. Vérifiez votre connexion Internet ou activez votre VPN une fois dans l\'application VPN.</string>
     <string name="pref_vpn_change_action_work_profile_paused">Réactivez d\'abord votre profil professionnel pour que le switch puisse désactiver votre VPN professionnel.</string>
     <string name="pref_vpn_change_action_failed">Impossible de désactiver votre VPN. Réessayez.</string>
+
+    <string name="action_summary_moments">Démarre votre Moment ; choisissez-le dans l\'application Moments</string>
+    <string name="action_summary_do_not_disturb">Uniquement les personnes et applis autorisées</string>
+    <string name="action_summary_nothing">Le bouton ne fait rien</string>
+    <string name="action_summary_sound_profiles">Haut : %1$s · Bas : %2$s</string>
+    <string name="section_quiet">Calme</string>
+    <string name="section_screen_and_power">Écran et énergie</string>
+    <string name="switch_card_edge_left">Le Switch, sur le bord gauche</string>
+    <string name="switch_card_edge_right">Le Switch, sur le bord droit</string>
+    <string name="switch_card_flip_down">Basculez-le vers le bas : %1$s</string>
+    <string name="switch_card_flip_up_to_stop">Basculez-le vers le haut pour arrêter</string>
+    <string name="switch_card_flip_down_nothing">Basculez-le vers le bas : rien ne se passe</string>
+    <string name="switch_card_choose_below">Choisissez son action ci-dessous</string>
+    <string name="switch_locked_notice">Basculez le Switch vers le haut pour modifier son action</string>
+    <string name="navigate_up">Revenir en haut de la page</string>
+    <string name="moments_settings">Paramètres de Moment</string>
 </resources>

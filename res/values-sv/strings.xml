@@ -12,7 +12,7 @@
     <string name="pref_title_do_not_disturb">Stör ej</string>
     <string name="pref_title_flight_mode">Flygplansläge</string>
     <string name="pref_title_torch_light">Ficklampa</string>
-    <string name="pref_title_dark_mode">Mörkt och ljust läge</string>
+    <string name="pref_title_dark_mode">Mörkt/ljust tema</string>
     <string name="pref_title_battery_saver_mode">Batterisparläge</string>
 
     <string name="pref_title_sound_profiles">Ljudprofiler</string>
@@ -24,8 +24,8 @@
     <string name="switch_up">Upp</string>
     <string name="switch_down">Ned</string>
 
-    <string name="pref_title_work_profile">Arbetsprofil</string>
-    <string name="pref_title_do_nothing">Gör ingenting</string>
+    <string name="pref_title_work_profile">Pausa jobbappar</string>
+    <string name="pref_title_do_nothing">Inget</string>
 
     <string name="pref_title_launch_app">Öppna app</string>
     <string name="pref_summary_launch_app">Öppnar en app med Switch</string>
@@ -55,4 +55,20 @@
     <string name="pref_vpn_error_connect_failed">Det gick inte att slå på VPN:et. Kontrollera din internetanslutning, eller slå på ditt VPN en gång i VPN-appen.</string>
     <string name="pref_vpn_change_action_work_profile_paused">Återuppta din arbetsprofil först, så att brytaren kan stänga av ditt arbets-VPN.</string>
     <string name="pref_vpn_change_action_failed">Det gick inte att stänga av VPN:et. Försök igen.</string>
+
+    <string name="action_summary_moments">Startar ditt Moment; välj det i Moments-appen</string>
+    <string name="action_summary_do_not_disturb">Endast personer och appar du tillåter</string>
+    <string name="action_summary_nothing">Reglaget gör inget</string>
+    <string name="action_summary_sound_profiles">Upp: %1$s · Ned: %2$s</string>
+    <string name="section_quiet">Tyst</string>
+    <string name="section_screen_and_power">Skärm och ström</string>
+    <string name="switch_card_edge_left">Switch på vänster kant</string>
+    <string name="switch_card_edge_right">Switch på höger kant</string>
+    <string name="switch_card_flip_down">Fäll den nedåt: %1$s</string>
+    <string name="switch_card_flip_up_to_stop">Fäll den uppåt igen för att stoppa</string>
+    <string name="switch_card_flip_down_nothing">Fäll den nedåt: inget händer</string>
+    <string name="switch_card_choose_below">Välj nedan vad den ska göra</string>
+    <string name="switch_locked_notice">Fäll Switch uppåt för att ändra vad den gör</string>
+    <string name="navigate_up">Navigera uppåt</string>
+    <string name="moments_settings">Moment-inställningar</string>
 </resources>

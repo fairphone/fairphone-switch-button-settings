@@ -12,7 +12,7 @@
     <string name="pref_title_do_not_disturb">Niet Storen</string>
     <string name="pref_title_flight_mode">Vliegtuigmodus</string>
     <string name="pref_title_torch_light">Zaklamp</string>
-    <string name="pref_title_dark_mode">Donker &amp; Licht Thema</string>
+    <string name="pref_title_dark_mode">Donker/licht thema</string>
     <string name="pref_title_battery_saver_mode">Batterijbesparing</string>
 
     <string name="pref_title_sound_profiles">Geluidsprofielen</string>
@@ -24,8 +24,8 @@
     <string name="switch_up">Omhoog</string>
     <string name="switch_down">Omlaag</string>
 
-    <string name="pref_title_work_profile">Werkprofiel</string>
-    <string name="pref_title_do_nothing">Niets doen</string>
+    <string name="pref_title_work_profile">Werk-apps pauzeren</string>
+    <string name="pref_title_do_nothing">Niets</string>
 
     <string name="pref_title_launch_app">App openen</string>
     <string name="pref_summary_launch_app">Opent een app met de Switch</string>
@@ -55,4 +55,20 @@
     <string name="pref_vpn_error_connect_failed">VPN kon niet worden aangezet. Controleer je internet, of zet je VPN één keer aan in de VPN-app.</string>
     <string name="pref_vpn_change_action_work_profile_paused">Hervat eerst je werkprofiel, zodat de switch je werk-VPN kan uitzetten.</string>
     <string name="pref_vpn_change_action_failed">Je VPN kon niet worden uitgezet. Probeer het opnieuw.</string>
+
+    <string name="action_summary_moments">Start je Moment; kies het in de Moments-app</string>
+    <string name="action_summary_do_not_disturb">Alleen mensen en apps die je toestaat</string>
+    <string name="action_summary_nothing">De schakelaar doet niets</string>
+    <string name="action_summary_sound_profiles">Omhoog: %1$s · Omlaag: %2$s</string>
+    <string name="section_quiet">Rust</string>
+    <string name="section_screen_and_power">Scherm en batterij</string>
+    <string name="switch_card_edge_left">De Switch, aan de linkerrand</string>
+    <string name="switch_card_edge_right">De Switch, aan de rechterrand</string>
+    <string name="switch_card_flip_down">Zet hem omlaag: %1$s</string>
+    <string name="switch_card_flip_up_to_stop">Zet hem weer omhoog om te stoppen</string>
+    <string name="switch_card_flip_down_nothing">Zet hem omlaag: er gebeurt niets</string>
+    <string name="switch_card_choose_below">Kies hieronder wat hij doet</string>
+    <string name="switch_locked_notice">Zet de Switch omhoog om te wijzigen wat hij doet</string>
+    <string name="navigate_up">Omhoog navigeren</string>
+    <string name="moments_settings">Moment-instellingen</string>
 </resources>

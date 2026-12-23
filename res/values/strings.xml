@@ -16,12 +16,12 @@
     <string name="pref_title_do_not_disturb">Do Not Disturb</string>
     <string name="pref_title_flight_mode">Airplane mode</string>
     <string name="pref_title_torch_light">Flashlight</string>
-    <string name="pref_title_dark_mode">Dark theme</string>
+    <string name="pref_title_dark_mode">Dark/light theme</string>
     <string name="pref_title_battery_saver_mode">Battery Saver</string>
     <string name="pref_title_work_profile">Pause work apps</string>
     <string name="pref_title_do_nothing">Nothing</string>
     <string name="pref_title_sound_profiles">Sound profiles</string>
-    <string name="pref_title_blue_light_filter">Night Light</string>
+    <string name="pref_title_blue_light_filter">Blue light filter</string>
     <string name="pref_title_nfc">NFC</string>
     <string name="pref_title_vpn">VPN</string>
     <string name="pref_summary_vpn">Turns your VPN on/off</string>

@@ -12,11 +12,11 @@
     <string name="pref_title_do_not_disturb">Ikke forstyrr</string>
     <string name="pref_title_flight_mode">Flymodus</string>
     <string name="pref_title_torch_light">Lommelykt</string>
-    <string name="pref_title_dark_mode">Mørk og lys modus</string>
+    <string name="pref_title_dark_mode">Mørkt/lyst tema</string>
     <string name="pref_title_battery_saver_mode">Batterisparing</string>
 
     <string name="pref_title_sound_profiles">Lydprofiler</string>
-    <string name="pref_title_blue_light_filter">Blått lys-filter</string>
+    <string name="pref_title_blue_light_filter">Blålysfilter</string>
     <string name="pref_title_nfc">NFC</string>
     <string name="sound_profile_silent">Lydløs</string>
     <string name="sound_profile_vibrate">Vibrering</string>
@@ -24,8 +24,8 @@
     <string name="switch_up">Opp</string>
     <string name="switch_down">Ned</string>
 
-    <string name="pref_title_work_profile">Arbeidsprofil</string>
-    <string name="pref_title_do_nothing">Gjør ingenting</string>
+    <string name="pref_title_work_profile">Sett jobbapper på pause</string>
+    <string name="pref_title_do_nothing">Ingenting</string>
 
     <string name="pref_title_launch_app">Åpne app</string>
     <string name="pref_summary_launch_app">Åpner en app med Switch</string>
@@ -55,4 +55,20 @@
     <string name="pref_vpn_error_connect_failed">Kunne ikke slå på VPN-et. Sjekk internettforbindelsen, eller slå på VPN-et én gang i VPN-appen.</string>
     <string name="pref_vpn_change_action_work_profile_paused">Gjenoppta jobbprofilen din først, slik at bryteren kan slå av jobb-VPN-et ditt.</string>
     <string name="pref_vpn_change_action_failed">Kunne ikke slå av VPN-et. Prøv igjen.</string>
+
+    <string name="action_summary_moments">Starter ditt Moment; velg det i Moments-appen</string>
+    <string name="action_summary_do_not_disturb">Bare personer og apper du tillater</string>
+    <string name="action_summary_nothing">Bryteren gjør ingenting</string>
+    <string name="action_summary_sound_profiles">Opp: %1$s · Ned: %2$s</string>
+    <string name="section_quiet">Stille</string>
+    <string name="section_screen_and_power">Skjerm og strøm</string>
+    <string name="switch_card_edge_left">Switch på venstre kant</string>
+    <string name="switch_card_edge_right">Switch på høyre kant</string>
+    <string name="switch_card_flip_down">Vipp den ned: %1$s</string>
+    <string name="switch_card_flip_up_to_stop">Vipp den opp igjen for å stoppe</string>
+    <string name="switch_card_flip_down_nothing">Vipp den ned: ingenting skjer</string>
+    <string name="switch_card_choose_below">Velg nedenfor hva den skal gjøre</string>
+    <string name="switch_locked_notice">Vipp Switch opp for å endre hva den gjør</string>
+    <string name="navigate_up">Naviger opp</string>
+    <string name="moments_settings">Moment-innstillinger</string>
 </resources>

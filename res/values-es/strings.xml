@@ -12,7 +12,7 @@
     <string name="pref_title_do_not_disturb">No molestar</string>
     <string name="pref_title_flight_mode">Modo avión</string>
     <string name="pref_title_torch_light">Linterna</string>
-    <string name="pref_title_dark_mode">Tema oscuro y claro</string>
+    <string name="pref_title_dark_mode">Tema oscuro/claro</string>
     <string name="pref_title_battery_saver_mode">Ahorro de batería</string>
 
     <string name="pref_title_sound_profiles">Perfiles de sonido</string>
@@ -24,8 +24,8 @@
     <string name="switch_up">Arriba</string>
     <string name="switch_down">Abajo</string>
 
-    <string name="pref_title_work_profile">Perfil de trabajo</string>
-    <string name="pref_title_do_nothing">No hacer nada</string>
+    <string name="pref_title_work_profile">Pausar apps de trabajo</string>
+    <string name="pref_title_do_nothing">Nada</string>
 
     <string name="pref_title_launch_app">Abrir aplicación</string>
     <string name="pref_summary_launch_app">Abre una aplicación con el Switch</string>
@@ -55,4 +55,20 @@
     <string name="pref_vpn_error_connect_failed">No se ha podido activar la VPN. Comprueba tu conexión a Internet o activa tu VPN una vez en la aplicación de VPN.</string>
     <string name="pref_vpn_change_action_work_profile_paused">Reanuda primero tu perfil de trabajo para que el switch pueda desactivar tu VPN de trabajo.</string>
     <string name="pref_vpn_change_action_failed">No se ha podido desactivar tu VPN. Inténtalo de nuevo.</string>
+
+    <string name="action_summary_moments">Inicia tu Moment; elígelo en la app Moments</string>
+    <string name="action_summary_do_not_disturb">Solo las personas y apps que permitas</string>
+    <string name="action_summary_nothing">El interruptor no hace nada</string>
+    <string name="action_summary_sound_profiles">Arriba: %1$s · Abajo: %2$s</string>
+    <string name="section_quiet">Silencio</string>
+    <string name="section_screen_and_power">Pantalla y batería</string>
+    <string name="switch_card_edge_left">El Switch, en el borde izquierdo</string>
+    <string name="switch_card_edge_right">El Switch, en el borde derecho</string>
+    <string name="switch_card_flip_down">Bájalo: %1$s</string>
+    <string name="switch_card_flip_up_to_stop">Vuelve a subirlo para detenerlo</string>
+    <string name="switch_card_flip_down_nothing">Bájalo: no pasa nada</string>
+    <string name="switch_card_choose_below">Elige abajo qué hace</string>
+    <string name="switch_locked_notice">Sube el Switch para cambiar lo que hace</string>
+    <string name="navigate_up">Navegar hacia arriba</string>
+    <string name="moments_settings">Ajustes de Moment</string>
 </resources>
