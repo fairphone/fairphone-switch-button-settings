@@ -154,7 +154,7 @@ fun SwitchButtonSettingsScreen(
     }
 
     SwitchButtonSettingsScreen(
-        actions = uiState.switchButtonActions,
+        actionGroups = uiState.actionGroups,
         selectedSetting = uiState.selectedSwitchButtonAction,
         switchState = uiState.switchState,
         onSettingSelected = { setting ->
@@ -186,7 +186,7 @@ fun SwitchButtonSettingsScreen(
 
 @Composable
 fun SwitchButtonSettingsScreen(
-    actions: List<SwitchActionSetting>,
+    actionGroups: List<SwitchActionGroup>,
     selectedSetting: String,
     switchState: SwitchState,
     onSettingSelected: (SwitchActionSetting) -> Unit,
@@ -215,63 +215,59 @@ fun SwitchButtonSettingsScreen(
             SettingsSectionFooter(text = stringResource(R.string.switch_locked_notice))
         }
 
-        actions
-            .groupBy { it.category }
-            .toList()
-            .sortedBy { (category, _) -> category.ordinal }
-            .forEach { (category, categoryActions) ->
-                val headerResId = category.titleResId
-                if (headerResId != null) {
-                    SettingsSectionHeader(text = stringResource(headerResId))
-                } else {
-                    Spacer(Modifier.height(16.dp))
-                }
+        actionGroups.forEach { (category, categoryActions) ->
+            val headerResId = category.titleResId
+            if (headerResId != null) {
+                SettingsSectionHeader(text = stringResource(headerResId))
+            } else {
+                Spacer(Modifier.height(16.dp))
+            }
 
-                SettingsListGroup {
-                    categoryActions.forEach { action ->
-                        val selected = selectedSetting == action.key
-                        when (action.key) {
-                            SwitchButtonAction.Vpn.key -> VpnSetting(
-                                title = stringResource(action.titleResId),
-                                summary = action.summaryResId?.let { stringResource(it) },
-                                iconResId = action.iconResId,
-                                selected = selected,
-                                enabled = enabled,
-                                vpns = vpn.vpns,
-                                selectedVpnKey = vpn.selectedKey,
-                                alwaysOnSetByUser = vpn.alwaysOnSetByUser,
-                                error = vpn.error.takeIf { switchState == SwitchState.ERROR },
-                                onRadioButtonClicked = { onSettingSelected(action) },
-                                onVpnSelected = onVpnSelected,
-                                onOpenVpnSettings = onOpenVpnSettings,
-                            )
+            SettingsListGroup {
+                categoryActions.forEach { action ->
+                    val selected = selectedSetting == action.key
+                    when (action.key) {
+                        SwitchButtonAction.Vpn.key -> VpnSetting(
+                            title = stringResource(action.titleResId),
+                            summary = action.summaryResId?.let { stringResource(it) },
+                            iconResId = action.iconResId,
+                            selected = selected,
+                            enabled = enabled,
+                            vpns = vpn.vpns,
+                            selectedVpnKey = vpn.selectedKey,
+                            alwaysOnSetByUser = vpn.alwaysOnSetByUser,
+                            error = vpn.error.takeIf { switchState == SwitchState.ERROR },
+                            onRadioButtonClicked = { onSettingSelected(action) },
+                            onVpnSelected = onVpnSelected,
+                            onOpenVpnSettings = onOpenVpnSettings,
+                        )
 
-                            else -> ActionRow(
-                                action = action,
-                                selected = selected,
-                                enabled = enabled,
-                                onClick = { onSettingSelected(action) },
-                                soundProfileOptions = soundProfileOptions,
-                                onSoundUpSelected = onSoundUpSelected,
-                                onSoundDownSelected = onSoundDownSelected,
-                                selectedContent = if (action.key == SwitchButtonAction.LaunchApp.key) {
-                                    {
-                                        LaunchAppSetting(
-                                            appName = launchAppName,
-                                            mode = launchAppMode,
-                                            enabled = enabled,
-                                            onAppClick = onLaunchAppClick,
-                                            onModeSelected = onLaunchAppModeSelected,
-                                        )
-                                    }
-                                } else {
-                                    null
-                                },
-                            )
-                        }
+                        else -> ActionRow(
+                            action = action,
+                            selected = selected,
+                            enabled = enabled,
+                            onClick = { onSettingSelected(action) },
+                            soundProfileOptions = soundProfileOptions,
+                            onSoundUpSelected = onSoundUpSelected,
+                            onSoundDownSelected = onSoundDownSelected,
+                            selectedContent = if (action.key == SwitchButtonAction.LaunchApp.key) {
+                                {
+                                    LaunchAppSetting(
+                                        appName = launchAppName,
+                                        mode = launchAppMode,
+                                        enabled = enabled,
+                                        onAppClick = onLaunchAppClick,
+                                        onModeSelected = onLaunchAppModeSelected,
+                                    )
+                                }
+                            } else {
+                                null
+                            },
+                        )
                     }
                 }
             }
+        }
     }
 }
 
@@ -431,7 +427,7 @@ private fun SwitchButtonSettings_Preview() {
                 )
             }
             SwitchButtonSettingsScreen(
-                actions = actions,
+                actionGroups = actions.groupedByCategory(),
                 selectedSetting = SwitchButtonAction.SoundProfiles.key,
                 switchState = SwitchState.UP,
                 onSettingSelected = {},

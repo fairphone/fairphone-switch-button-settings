@@ -336,7 +336,21 @@ data class UiState(
     val launchAppName: String? = null,
     val launchAppMode: LaunchAppMode? = null,
     val vpn: VpnUiState = VpnUiState(),
+) {
+    /** The actions per category, in the order of the categories. */
+    val actionGroups: List<SwitchActionGroup> = switchButtonActions.groupedByCategory()
+}
+
+data class SwitchActionGroup(
+    val category: SwitchActionCategory,
+    val actions: List<SwitchActionSetting>,
 )
+
+fun List<SwitchActionSetting>.groupedByCategory(): List<SwitchActionGroup> =
+    groupBy { it.category }
+        .toList()
+        .sortedBy { (category, _) -> category.ordinal }
+        .map { (category, actions) -> SwitchActionGroup(category, actions) }
 
 data class AppSelectorState(
     val apps: List<AppInfo> = emptyList(),
